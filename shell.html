@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꼬마 음악 탐험대 · 라흐마니노프 백과사전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdc; --ink:#1b1b1b; --ink2:#4a4a4a; --wash:#8d8a82;
+  --pink:#ff5fa2; --yellow:#ffd23f; --teal:#2ec4b6; --purple:#8b5cf6; --red:#c8102e; --blue:#3a86ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:'Gaegu','Jua',system-ui,sans-serif; font-size:21px; line-height:1.65;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(0,0,0,.05) 0 1px, transparent 2px) 0 0/22px 22px,
+    radial-gradient(ellipse at 80% 0%, rgba(120,110,90,.18), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, rgba(120,110,90,.15), transparent 55%),
+    var(--paper);
+  min-height:100vh; overflow-x:hidden;
+}
+/* 종이 결 */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+
+/* ===== 떠다니는 멤피스 도형 ===== */
+.memphis{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.45}
+.memphis span{position:absolute;display:block;animation:float 9s ease-in-out infinite}
+.m-tri{width:0;height:0;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:48px solid var(--yellow);filter:drop-shadow(3px 3px 0 var(--ink))}
+.m-circle{width:54px;height:54px;border-radius:50%;background:var(--pink);border:3px solid var(--ink)}
+.m-ring{width:70px;height:70px;border-radius:50%;border:8px solid var(--teal);outline:3px solid var(--ink);outline-offset:-3px}
+.m-dots{width:110px;height:80px;background:radial-gradient(var(--ink) 3px,transparent 3.5px) 0 0/16px 16px}
+.m-zig{width:130px;height:30px}
+.m-rect{width:46px;height:46px;background:var(--purple);border:3px solid var(--ink);transform:rotate(20deg)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(12deg)}}
+
+/* ===== 표지 ===== */
+header.hero{position:relative;z-index:1;text-align:center;padding:48px 16px 0;overflow:hidden}
+.hero .badge{display:inline-block;font-family:'Jua';background:var(--yellow);border:3px solid var(--ink);padding:4px 16px;border-radius:99px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-3deg)}
+.hero h1{font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:clamp(64px,11vw,132px);line-height:1;margin:18px 0 4px;letter-spacing:2px;
+  color:var(--ink);text-shadow:2px 2px 0 rgba(0,0,0,.12), 0 0 18px rgba(0,0,0,.08)}
+.hero h1 em{font-style:normal;color:var(--pink);-webkit-text-stroke:1px var(--ink)}
+.hero .sub{font-family:'Jua';font-size:clamp(18px,2.6vw,26px);margin:0 0 6px}
+.hero .seal-big{position:absolute;right:8%;top:56px;width:84px;height:84px;background:var(--red);color:#fff6e5;font-family:'Nanum Brush Script';font-size:40px;
+  display:grid;place-items:center;line-height:.9;border-radius:6px;transform:rotate(8deg);box-shadow:inset 0 0 0 4px #fff3, 0 0 0 2px var(--red);opacity:.92;text-align:center}
+.mountains{display:block;width:100%;height:clamp(140px,22vw,250px);margin-top:-10px}
+.keys{height:46px;margin:-6px auto 0;max-width:900px;border:3px solid var(--ink);border-radius:10px;
+  background:
+   linear-gradient(90deg, transparent 0 62%, var(--ink) 62% 82%, transparent 82%) 0 0/calc(100%/14*2) 60% repeat-x,
+   repeating-linear-gradient(90deg,#fffdf7 0 calc(100%/14 - 3px), var(--ink) calc(100%/14 - 3px) calc(100%/14));
+  box-shadow:6px 6px 0 var(--pink)}
+
+/* ===== 메뉴 ===== */
+nav.menu{position:sticky;top:0;z-index:20;background:rgba(243,236,220,.92);backdrop-filter:blur(6px);border-bottom:3px solid var(--ink);padding:12px 10px}
+.menu-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.menu button{font-family:'Jua';font-size:17px;cursor:pointer;border:3px solid var(--ink);background:#fff;border-radius:14px;padding:6px 14px;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .15s, box-shadow .15s, background .15s}
+.menu button:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.menu button.on{background:var(--ink);color:var(--yellow)}
+.menu button:nth-child(4n+1):not(.on){background:#ffe0ee}
+.menu button:nth-child(4n+2):not(.on){background:#fff3c4}
+.menu button:nth-child(4n+3):not(.on){background:#d6f5f1}
+.menu button:nth-child(4n+4):not(.on){background:#ebe2ff}
+
+/* ===== 본문 ===== */
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:30px 18px 60px}
+.page{display:none;animation:inkIn .7s ease both}
+.page.show{display:block}
+@keyframes inkIn{from{opacity:0;filter:blur(8px);transform:translateY(14px)}to{opacity:1;filter:none;transform:none}}
+.ink-title{font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:clamp(46px,7vw,78px);line-height:1.05;margin:10px 0 14px;position:relative;display:inline-block;padding:0 14px}
+.ink-title::before{content:"";position:absolute;left:-10px;right:-20px;bottom:8px;height:26px;z-index:-1;border-radius:40% 60% 50% 70%;
+  background:linear-gradient(90deg,rgba(27,27,27,.0),rgba(27,27,27,.22) 15%,rgba(27,27,27,.12) 70%,rgba(27,27,27,0));filter:blur(2px)}
+.ink-title::after{content:"";position:absolute;right:-34px;top:2px;width:26px;height:26px;background:var(--yellow);border:3px solid var(--ink);border-radius:50%}
+h3{font-family:'Jua';font-weight:400;font-size:24px;margin:6px 0}
+.lead{font-size:24px;background:#fffaf0;border-left:10px solid var(--ink);padding:12px 18px;border-radius:0 14px 14px 0;box-shadow:4px 4px 0 rgba(0,0,0,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin:22px 0}
+.card{position:relative;background:#fffdf7;border:3px solid var(--ink);border-radius:18px;padding:18px 20px;box-shadow:7px 7px 0 var(--ink);transition:transform .2s}
+.card:hover{transform:rotate(-1deg) translateY(-4px)}
+.card.pink{background:#ffe0ee}.card.yellow{background:#fff3c4}.card.teal{background:#d6f5f1}.card.purple{background:#ebe2ff}.card.white{background:#fffdf7}
+.card::after{content:"";position:absolute;top:-12px;right:16px;width:44px;height:16px;background:repeating-linear-gradient(45deg,var(--ink) 0 4px,transparent 4px 9px);border-radius:4px}
+.card p{margin:6px 0}
+.emoji-big{font-size:46px;display:block;line-height:1.2}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:16px 22px 16px 86px;margin:26px 0;box-shadow:6px 6px 0 var(--teal);font-size:22px}
+.bubble::before{content:"🧑‍🏫";position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:44px}
+.fact{background:var(--yellow);border:3px dashed var(--ink);border-radius:16px;padding:14px 18px;margin:22px 0;position:relative;transform:rotate(-.6deg)}
+.fact::before{content:"💡";position:absolute;left:-18px;top:-20px;font-size:34px}
+.tag{display:inline-block;font-family:'Jua';font-size:15px;background:var(--ink);color:#fff;border-radius:99px;padding:2px 10px;margin:2px 3px}
+.tag:nth-of-type(3n+1){background:var(--pink);color:var(--ink);border:2px solid var(--ink)}
+.tag:nth-of-type(3n+2){background:var(--teal);color:var(--ink);border:2px solid var(--ink)}
+.seal{display:inline-block;background:var(--red);color:#fff6e5;font-family:'Nanum Brush Script';font-size:22px;padding:0 6px;border-radius:4px;transform:rotate(-6deg)}
+table{border-collapse:collapse;width:100%;background:#fffdf7;border:3px solid var(--ink)}
+td,th{border:2px solid var(--ink);padding:8px 10px}th{background:var(--yellow);font-family:'Jua';font-weight:400}
+
+/* 연대표: 먹선 */
+.timeline{list-style:none;margin:24px 0;padding:0 0 0 46px;position:relative}
+.timeline::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:8px;border-radius:8px;
+  background:linear-gradient(180deg,rgba(27,27,27,.9),rgba(27,27,27,.45),rgba(27,27,27,.85));filter:blur(.6px)}
+.timeline li{position:relative;background:#fffdf7;border:3px solid var(--ink);border-radius:14px;padding:10px 16px;margin:0 0 18px;box-shadow:5px 5px 0 var(--pink)}
+.timeline li:nth-child(3n+2){box-shadow:5px 5px 0 var(--teal)}
+.timeline li:nth-child(3n){box-shadow:5px 5px 0 var(--yellow)}
+.timeline li::before{content:"";position:absolute;left:-40px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid var(--ink)}
+.timeline li b{font-family:'Jua';font-weight:400;font-size:22px;margin-right:6px}
+
+/* 낱말 사전 */
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:22px 0}
+.glossary dt{font-family:'Nanum Brush Script';font-size:38px;line-height:1;background:var(--ink);color:#fff;padding:8px 14px 4px;border-radius:14px 14px 0 0;border:3px solid var(--ink)}
+.glossary dd{margin:0 0 6px;background:#fffdf7;border:3px solid var(--ink);border-top:none;border-radius:0 0 14px 14px;padding:10px 14px;box-shadow:5px 5px 0 var(--purple)}
+.glossary dt:nth-of-type(odd){background:#2d2d2d}
+
+/* 퀴즈 */
+.quiz{background:#fffdf7;border:3px solid var(--ink);border-radius:18px;padding:16px 20px;margin:20px 0;box-shadow:7px 7px 0 var(--purple)}
+.quiz .q{font-family:'Jua';font-size:22px;margin:0 0 10px}
+.quiz button{font-family:'Gaegu';font-weight:700;font-size:20px;display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border:3px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.quiz button:hover{background:#fff3c4}
+.quiz button.right{background:var(--teal)}
+.quiz button.wrong{background:#ffb3c9;text-decoration:line-through}
+.quiz button:disabled{cursor:default}
+.quiz .explain{display:none;background:#f1ece0;border-left:8px solid var(--ink);padding:8px 14px;border-radius:0 10px 10px 0}
+.quiz.done .explain{display:block;animation:inkIn .5s}
+.scoreboard{position:sticky;bottom:14px;z-index:5;margin:20px auto 0;width:max-content;font-family:'Jua';background:var(--ink);color:var(--yellow);padding:8px 22px;border-radius:99px;border:3px solid var(--yellow);font-size:20px}
+
+/* 장마다 삽화 */
+.illus{float:right;width:min(340px,42%);margin:0 0 16px 22px;padding:10px;background:#fffdf7;border:3px solid var(--ink);border-radius:24px;
+  box-shadow:8px 8px 0 var(--yellow);transform:rotate(2deg);animation:bob 4s ease-in-out infinite}
+.page:nth-of-type(even) .illus{box-shadow:8px 8px 0 var(--teal);transform:rotate(-2deg)}
+.illus svg{display:block;width:100%;height:auto}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.grid,.timeline,.glossary,.quiz,.pager{clear:both}
+@media (max-width:700px){.illus{float:none;width:min(340px,100%);margin:10px auto 18px}}
+
+/* 배경음악 버튼 */
+.bgm-btn{position:fixed;left:16px;bottom:16px;z-index:30;font-family:'Jua';font-size:18px;cursor:pointer;display:flex;align-items:center;gap:8px;
+  background:var(--pink);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:10px 18px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s}
+.bgm-btn:hover{transform:translate(-2px,-2px) rotate(-2deg)}
+.bgm-btn[aria-pressed="true"]{background:var(--ink);color:var(--yellow);box-shadow:4px 4px 0 var(--teal)}
+.bgm-btn .eq{display:none;gap:3px;align-items:flex-end;height:18px}
+.bgm-btn[aria-pressed="true"] .eq{display:inline-flex}
+.bgm-btn .eq i{width:4px;background:var(--yellow);border-radius:2px;animation:eq .8s ease-in-out infinite}
+.bgm-btn .eq i:nth-child(2){animation-delay:-.3s}.bgm-btn .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.bgm-btn .tip{position:absolute;left:0;bottom:calc(100% + 10px);width:250px;font-family:'Gaegu';font-weight:700;font-size:16px;line-height:1.35;
+  background:#fffdf7;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;box-shadow:3px 3px 0 var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
+.bgm-btn:hover .tip,.bgm-btn:focus-visible .tip{opacity:1}
+@media (max-width:600px){.bgm-btn{font-size:16px;padding:8px 14px}}
+
+/* 페이지 넘기기 */
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px}
+.pager button{font-family:'Jua';font-size:19px;border:3px solid var(--ink);background:var(--yellow);border-radius:14px;padding:10px 18px;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.pager button:disabled{opacity:.3;cursor:default}
+footer{position:relative;z-index:1;text-align:center;padding:24px;font-size:17px;color:var(--ink2)}
+@media (max-width:600px){body{font-size:19px}.bubble{padding-left:70px}.hero .seal-big{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="memphis" aria-hidden="true">
+  <span class="m-tri" style="left:4%;top:22%"></span>
+  <span class="m-circle" style="right:6%;top:38%;animation-delay:-2s"></span>
+  <span class="m-ring" style="left:7%;top:68%;animation-delay:-4s"></span>
+  <span class="m-dots" style="right:3%;top:76%"></span>
+  <span class="m-rect" style="right:12%;top:12%;animation-delay:-6s"></span>
+  <span class="m-zig" style="left:2%;top:45%;animation-delay:-3s"><svg viewBox="0 0 130 30" width="130" height="30"><path d="M2 22 L18 6 L34 22 L50 6 L66 22 L82 6 L98 22 L114 6 L128 20" fill="none" stroke="#ff5fa2" stroke-width="7" stroke-linejoin="round"/><path d="M2 22 L18 6 L34 22 L50 6 L66 22 L82 6 L98 22 L114 6 L128 20" fill="none" stroke="#1b1b1b" stroke-width="2"/></svg></span>
+  <span class="m-zig" style="right:4%;top:58%;animation-delay:-5s"><svg viewBox="0 0 130 30" width="130" height="30"><path d="M2 15 Q18 0 34 15 T66 15 T98 15 T128 15" fill="none" stroke="#2ec4b6" stroke-width="7"/><path d="M2 15 Q18 0 34 15 T66 15 T98 15 T128 15" fill="none" stroke="#1b1b1b" stroke-width="2"/></svg></span>
+</div>
+
+<header class="hero">
+  <span class="badge">🎹 초등학생을 위한 음악 백과사전</span>
+  <h1>라흐<em>마니노프</em></h1>
+  <p class="sub">큰 손의 거인 피아니스트, 세르게이 라흐마니노프를 만나요!</p>
+  <div class="seal-big">음악<br>탐험</div>
+  <svg class="mountains" viewBox="0 0 1200 250" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <filter id="ink" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="22"/><feGaussianBlur stdDeviation="2.2"/></filter>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".55"/><stop offset="1" stop-color="#1b1b1b" stop-opacity="0"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".85"/><stop offset="1" stop-color="#1b1b1b" stop-opacity=".05"/></linearGradient>
+    </defs>
+    <path filter="url(#ink)" fill="url(#g1)" d="M0 200 C120 120 180 90 260 140 C330 60 420 40 500 120 C560 70 640 30 720 110 C800 50 900 70 980 130 C1060 80 1130 100 1200 140 L1200 250 L0 250Z"/>
+    <path filter="url(#ink)" fill="url(#g2)" d="M0 240 C80 180 160 150 230 200 C300 120 380 110 440 190 C520 150 600 170 660 210 C760 140 860 130 940 200 C1020 160 1110 170 1200 215 L1200 250 L0 250Z"/>
+    <circle cx="1030" cy="60" r="34" fill="#c8102e" opacity=".85"/>
+    <g stroke="#1b1b1b" stroke-width="2" fill="none" opacity=".7"><path d="M180 60 q8 -8 16 0 q8 -8 16 0"/><path d="M230 40 q6 -6 12 0 q6 -6 12 0"/></g>
+  </svg>
+  <div class="keys" aria-hidden="true"></div>
+</header>
+
+<nav class="menu" aria-label="백과사전 메뉴"><div class="menu-inner" id="menu"></div></nav>
+
+<main id="main">
+<!--SECTIONS-->
+  <div class="pager"><button id="prev">◀ 앞 장</button><button id="next">다음 장 ▶</button></div>
+</main>
+<footer>🖌️ 먹물 붓과 🔺 알록달록 도형으로 꾸민 꼬마 음악 탐험대 백과사전 · 라흐마니노프 (1873–1943)</footer>
+
+<button id="bgm" class="bgm-btn" type="button" aria-pressed="false">
+  <span class="ico">🎵</span><span class="label">배경음악 켜기</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="tip">라흐마니노프의 「전주곡 올림다단조」 첫머리 '땡-땡-땡' 종소리를 떠올리며 컴퓨터가 직접 연주하는 소리예요. 🔔</span>
+</button>
+
+<script>
+/* 배경음악: 녹음 파일 없이 브라우저가 직접 피아노·종소리를 만들어 연주해요 */
+(function(){
+  const btn=document.getElementById('bgm'); if(!btn) return;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){btn.style.display='none';return;}
+  let ctx=null, master=null, timer=null, on=false;
+  const freq=m=>440*Math.pow(2,(m-69)/12);
+
+  // 악보 만들기: [시작 시간(초), 음높이(MIDI), 길이, 세기]
+  const score=[]; let t=0.2;
+  const motif=[[57,45],[56,44],[49,37]];          // 라 – 솔# – 도# (옥타브로 '땡-땡-땡')
+  motif.forEach(([a,b])=>{score.push([t,a,4,.42],[t,b,4.5,.5]);t+=1.35;});
+  t+=1.4;
+  const chords=[[49,56,61,64],[45,52,57,61],[42,49,54,57],[44,51,56,60]]; // 도#m – 라 – 파#m – 솔#
+  for(let r=0;r<2;r++){
+    chords.forEach(c=>{
+      score.push([t,c[0]-12,4,.24]);
+      c.forEach((n,i)=>score.push([t+i*.36,n,3.2,.17]));
+      score.push([t+1.5,c[3]+12,2.4,.09]);
+      t+=2.3;
+    });
+  }
+  motif.forEach(([a,b])=>{score.push([t,a,4,.2],[t,b,4.5,.24]);t+=1.6;});
+  const LOOP=t+2.5;
+
+  function tone(m,when,dur,vel){
+    const g=ctx.createGain(); g.connect(master);
+    g.gain.setValueAtTime(0.0001,when);
+    g.gain.exponentialRampToValueAtTime(vel,when+.012);
+    g.gain.exponentialRampToValueAtTime(.0004,when+dur);
+    [[1,'triangle',1],[2,'sine',.33],[3.01,'sine',.1],[4.2,'sine',.04]].forEach(([mul,type,amp])=>{
+      const o=ctx.createOscillator(), a=ctx.createGain();
+      o.type=type; o.frequency.value=freq(m)*mul; a.gain.value=amp;
+      o.connect(a).connect(g); o.start(when); o.stop(when+dur+.05);
+    });
+  }
+  function playLoop(){
+    if(!on) return;
+    const start=ctx.currentTime+.05;
+    score.forEach(([at,m,d,v])=>tone(m,start+at,d,v));
+    timer=setTimeout(playLoop,(LOOP-.3)*1000);
+  }
+  function start(){
+    ctx=ctx||new AC();
+    if(ctx.state==='suspended') ctx.resume();
+    master=ctx.createGain(); master.gain.value=0.0001;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2400;
+    const delay=ctx.createDelay(); delay.delayTime.value=.3;
+    const fb=ctx.createGain(); fb.gain.value=.28;
+    const wet=ctx.createGain(); wet.gain.value=.22;
+    master.connect(lp); lp.connect(ctx.destination);
+    lp.connect(delay); delay.connect(fb).connect(delay); delay.connect(wet).connect(ctx.destination);
+    master.gain.exponentialRampToValueAtTime(.55,ctx.currentTime+.6);
+    on=true; playLoop();
+  }
+  function stop(){
+    on=false; clearTimeout(timer);
+    if(master){const m=master; m.gain.cancelScheduledValues(ctx.currentTime);
+      m.gain.setValueAtTime(m.gain.value,ctx.currentTime);
+      m.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.5);
+      setTimeout(()=>m.disconnect(),700);}
+  }
+  btn.addEventListener('click',()=>{
+    if(on){stop();}else{start();}
+    btn.setAttribute('aria-pressed',on);
+    btn.querySelector('.ico').textContent=on?'⏸':'🎵';
+    btn.querySelector('.label').textContent=on?'배경음악 끄기':'배경음악 켜기';
+  });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden&&on) btn.click(); });
+})();
+</script>
+
+<script>
+(function(){
+  const pages=[...document.querySelectorAll('section.page')];
+  const menu=document.getElementById('menu');
+  let cur=0;
+  pages.forEach((p,i)=>{
+    const b=document.createElement('button');
+    b.textContent=(p.dataset.icon||'')+' '+(p.dataset.title||p.id);
+    b.onclick=()=>go(i,true);
+    menu.appendChild(b);
+  });
+  function go(i,scroll){
+    cur=Math.max(0,Math.min(pages.length-1,i));
+    pages.forEach((p,j)=>p.classList.toggle('show',j===cur));
+    [...menu.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
+    document.getElementById('prev').disabled=cur===0;
+    document.getElementById('next').disabled=cur===pages.length-1;
+    history.replaceState(null,'','#'+pages[cur].id);
+    if(scroll) document.querySelector('nav.menu').scrollIntoView({behavior:'smooth'});
+  }
+  document.getElementById('prev').onclick=()=>go(cur-1,true);
+  document.getElementById('next').onclick=()=>go(cur+1,true);
+  const start=pages.findIndex(p=>'#'+p.id===location.hash);
+  go(start<0?0:start,false);
+
+  // 퀴즈
+  pages.forEach(sec=>{
+  const quizzes=[...sec.querySelectorAll('.quiz')];
+  if(quizzes.length){
+    let score=0,answered=0;
+    const board=document.createElement('div');board.className='scoreboard';
+    const upd=()=>board.textContent='⭐ 맞힌 문제: '+score+' / '+quizzes.length+(answered===quizzes.length?(score===quizzes.length?'  🎉 만점! 라흐 박사님!':'  👏 잘했어요!'):'');
+    upd();
+    const host=quizzes[quizzes.length-1].closest('section');host&&host.appendChild(board);
+    quizzes.forEach(q=>{
+      const btns=[...q.querySelectorAll('button[data-choice]')];
+      btns.forEach(b=>b.addEventListener('click',()=>{
+        if(q.classList.contains('done'))return;
+        q.classList.add('done');answered++;
+        const ok=b.dataset.choice===q.dataset.answer;
+        if(ok)score++;
+        btns.forEach(x=>{x.disabled=true;if(x.dataset.choice===q.dataset.answer)x.classList.add('right');});
+        if(!ok)b.classList.add('wrong');
+        upd();
+      }));
+    });
+  }
+  });
+})();
+</script>
+</body>
+</html>

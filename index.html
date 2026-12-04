@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꼬마 음악 탐험대 · 라흐마니노프 백과사전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdc; --ink:#1b1b1b; --ink2:#4a4a4a; --wash:#8d8a82;
+  --pink:#ff5fa2; --yellow:#ffd23f; --teal:#2ec4b6; --purple:#8b5cf6; --red:#c8102e; --blue:#3a86ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:'Gaegu','Jua',system-ui,sans-serif; font-size:21px; line-height:1.65;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(0,0,0,.05) 0 1px, transparent 2px) 0 0/22px 22px,
+    radial-gradient(ellipse at 80% 0%, rgba(120,110,90,.18), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, rgba(120,110,90,.15), transparent 55%),
+    var(--paper);
+  min-height:100vh; overflow-x:hidden;
+}
+/* 종이 결 */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+
+/* ===== 떠다니는 멤피스 도형 ===== */
+.memphis{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.45}
+.memphis span{position:absolute;display:block;animation:float 9s ease-in-out infinite}
+.m-tri{width:0;height:0;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:48px solid var(--yellow);filter:drop-shadow(3px 3px 0 var(--ink))}
+.m-circle{width:54px;height:54px;border-radius:50%;background:var(--pink);border:3px solid var(--ink)}
+.m-ring{width:70px;height:70px;border-radius:50%;border:8px solid var(--teal);outline:3px solid var(--ink);outline-offset:-3px}
+.m-dots{width:110px;height:80px;background:radial-gradient(var(--ink) 3px,transparent 3.5px) 0 0/16px 16px}
+.m-zig{width:130px;height:30px}
+.m-rect{width:46px;height:46px;background:var(--purple);border:3px solid var(--ink);transform:rotate(20deg)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(12deg)}}
+
+/* ===== 표지 ===== */
+header.hero{position:relative;z-index:1;text-align:center;padding:48px 16px 0;overflow:hidden}
+.hero .badge{display:inline-block;font-family:'Jua';background:var(--yellow);border:3px solid var(--ink);padding:4px 16px;border-radius:99px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-3deg)}
+.hero h1{font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:clamp(64px,11vw,132px);line-height:1;margin:18px 0 4px;letter-spacing:2px;
+  color:var(--ink);text-shadow:2px 2px 0 rgba(0,0,0,.12), 0 0 18px rgba(0,0,0,.08)}
+.hero h1 em{font-style:normal;color:var(--pink);-webkit-text-stroke:1px var(--ink)}
+.hero .sub{font-family:'Jua';font-size:clamp(18px,2.6vw,26px);margin:0 0 6px}
+.hero .seal-big{position:absolute;right:8%;top:56px;width:84px;height:84px;background:var(--red);color:#fff6e5;font-family:'Nanum Brush Script';font-size:40px;
+  display:grid;place-items:center;line-height:.9;border-radius:6px;transform:rotate(8deg);box-shadow:inset 0 0 0 4px #fff3, 0 0 0 2px var(--red);opacity:.92;text-align:center}
+.mountains{display:block;width:100%;height:clamp(140px,22vw,250px);margin-top:-10px}
+.keys{height:46px;margin:-6px auto 0;max-width:900px;border:3px solid var(--ink);border-radius:10px;
+  background:
+   linear-gradient(90deg, transparent 0 62%, var(--ink) 62% 82%, transparent 82%) 0 0/calc(100%/14*2) 60% repeat-x,
+   repeating-linear-gradient(90deg,#fffdf7 0 calc(100%/14 - 3px), var(--ink) calc(100%/14 - 3px) calc(100%/14));
+  box-shadow:6px 6px 0 var(--pink)}
+
+/* ===== 메뉴 ===== */
+nav.menu{position:sticky;top:0;z-index:20;background:rgba(243,236,220,.92);backdrop-filter:blur(6px);border-bottom:3px solid var(--ink);padding:12px 10px}
+.menu-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.menu button{font-family:'Jua';font-size:17px;cursor:pointer;border:3px solid var(--ink);background:#fff;border-radius:14px;padding:6px 14px;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .15s, box-shadow .15s, background .15s}
+.menu button:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.menu button.on{background:var(--ink);color:var(--yellow)}
+.menu button:nth-child(4n+1):not(.on){background:#ffe0ee}
+.menu button:nth-child(4n+2):not(.on){background:#fff3c4}
+.menu button:nth-child(4n+3):not(.on){background:#d6f5f1}
+.menu button:nth-child(4n+4):not(.on){background:#ebe2ff}
+
+/* ===== 본문 ===== */
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:30px 18px 60px}
+.page{display:none;animation:inkIn .7s ease both}
+.page.show{display:block}
+@keyframes inkIn{from{opacity:0;filter:blur(8px);transform:translateY(14px)}to{opacity:1;filter:none;transform:none}}
+.ink-title{font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:clamp(46px,7vw,78px);line-height:1.05;margin:10px 0 14px;position:relative;display:inline-block;padding:0 14px}
+.ink-title::before{content:"";position:absolute;left:-10px;right:-20px;bottom:8px;height:26px;z-index:-1;border-radius:40% 60% 50% 70%;
+  background:linear-gradient(90deg,rgba(27,27,27,.0),rgba(27,27,27,.22) 15%,rgba(27,27,27,.12) 70%,rgba(27,27,27,0));filter:blur(2px)}
+.ink-title::after{content:"";position:absolute;right:-34px;top:2px;width:26px;height:26px;background:var(--yellow);border:3px solid var(--ink);border-radius:50%}
+h3{font-family:'Jua';font-weight:400;font-size:24px;margin:6px 0}
+.lead{font-size:24px;background:#fffaf0;border-left:10px solid var(--ink);padding:12px 18px;border-radius:0 14px 14px 0;box-shadow:4px 4px 0 rgba(0,0,0,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin:22px 0}
+.card{position:relative;background:#fffdf7;border:3px solid var(--ink);border-radius:18px;padding:18px 20px;box-shadow:7px 7px 0 var(--ink);transition:transform .2s}
+.card:hover{transform:rotate(-1deg) translateY(-4px)}
+.card.pink{background:#ffe0ee}.card.yellow{background:#fff3c4}.card.teal{background:#d6f5f1}.card.purple{background:#ebe2ff}.card.white{background:#fffdf7}
+.card::after{content:"";position:absolute;top:-12px;right:16px;width:44px;height:16px;background:repeating-linear-gradient(45deg,var(--ink) 0 4px,transparent 4px 9px);border-radius:4px}
+.card p{margin:6px 0}
+.emoji-big{font-size:46px;display:block;line-height:1.2}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:16px 22px 16px 86px;margin:26px 0;box-shadow:6px 6px 0 var(--teal);font-size:22px}
+.bubble::before{content:"🧑‍🏫";position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:44px}
+.fact{background:var(--yellow);border:3px dashed var(--ink);border-radius:16px;padding:14px 18px;margin:22px 0;position:relative;transform:rotate(-.6deg)}
+.fact::before{content:"💡";position:absolute;left:-18px;top:-20px;font-size:34px}
+.tag{display:inline-block;font-family:'Jua';font-size:15px;background:var(--ink);color:#fff;border-radius:99px;padding:2px 10px;margin:2px 3px}
+.tag:nth-of-type(3n+1){background:var(--pink);color:var(--ink);border:2px solid var(--ink)}
+.tag:nth-of-type(3n+2){background:var(--teal);color:var(--ink);border:2px solid var(--ink)}
+.seal{display:inline-block;background:var(--red);color:#fff6e5;font-family:'Nanum Brush Script';font-size:22px;padding:0 6px;border-radius:4px;transform:rotate(-6deg)}
+table{border-collapse:collapse;width:100%;background:#fffdf7;border:3px solid var(--ink)}
+td,th{border:2px solid var(--ink);padding:8px 10px}th{background:var(--yellow);font-family:'Jua';font-weight:400}
+
+/* 연대표: 먹선 */
+.timeline{list-style:none;margin:24px 0;padding:0 0 0 46px;position:relative}
+.timeline::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:8px;border-radius:8px;
+  background:linear-gradient(180deg,rgba(27,27,27,.9),rgba(27,27,27,.45),rgba(27,27,27,.85));filter:blur(.6px)}
+.timeline li{position:relative;background:#fffdf7;border:3px solid var(--ink);border-radius:14px;padding:10px 16px;margin:0 0 18px;box-shadow:5px 5px 0 var(--pink)}
+.timeline li:nth-child(3n+2){box-shadow:5px 5px 0 var(--teal)}
+.timeline li:nth-child(3n){box-shadow:5px 5px 0 var(--yellow)}
+.timeline li::before{content:"";position:absolute;left:-40px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid var(--ink)}
+.timeline li b{font-family:'Jua';font-weight:400;font-size:22px;margin-right:6px}
+
+/* 낱말 사전 */
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:22px 0}
+.glossary dt{font-family:'Nanum Brush Script';font-size:38px;line-height:1;background:var(--ink);color:#fff;padding:8px 14px 4px;border-radius:14px 14px 0 0;border:3px solid var(--ink)}
+.glossary dd{margin:0 0 6px;background:#fffdf7;border:3px solid var(--ink);border-top:none;border-radius:0 0 14px 14px;padding:10px 14px;box-shadow:5px 5px 0 var(--purple)}
+.glossary dt:nth-of-type(odd){background:#2d2d2d}
+
+/* 퀴즈 */
+.quiz{background:#fffdf7;border:3px solid var(--ink);border-radius:18px;padding:16px 20px;margin:20px 0;box-shadow:7px 7px 0 var(--purple)}
+.quiz .q{font-family:'Jua';font-size:22px;margin:0 0 10px}
+.quiz button{font-family:'Gaegu';font-weight:700;font-size:20px;display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border:3px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.quiz button:hover{background:#fff3c4}
+.quiz button.right{background:var(--teal)}
+.quiz button.wrong{background:#ffb3c9;text-decoration:line-through}
+.quiz button:disabled{cursor:default}
+.quiz .explain{display:none;background:#f1ece0;border-left:8px solid var(--ink);padding:8px 14px;border-radius:0 10px 10px 0}
+.quiz.done .explain{display:block;animation:inkIn .5s}
+.scoreboard{position:sticky;bottom:14px;z-index:5;margin:20px auto 0;width:max-content;font-family:'Jua';background:var(--ink);color:var(--yellow);padding:8px 22px;border-radius:99px;border:3px solid var(--yellow);font-size:20px}
+
+/* 장마다 삽화 */
+.illus{float:right;width:min(340px,42%);margin:0 0 16px 22px;padding:10px;background:#fffdf7;border:3px solid var(--ink);border-radius:24px;
+  box-shadow:8px 8px 0 var(--yellow);transform:rotate(2deg);animation:bob 4s ease-in-out infinite}
+.page:nth-of-type(even) .illus{box-shadow:8px 8px 0 var(--teal);transform:rotate(-2deg)}
+.illus svg{display:block;width:100%;height:auto}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.grid,.timeline,.glossary,.quiz,.pager{clear:both}
+@media (max-width:700px){.illus{float:none;width:min(340px,100%);margin:10px auto 18px}}
+
+/* 배경음악 버튼 */
+.bgm-btn{position:fixed;left:16px;bottom:16px;z-index:30;font-family:'Jua';font-size:18px;cursor:pointer;display:flex;align-items:center;gap:8px;
+  background:var(--pink);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:10px 18px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s}
+.bgm-btn:hover{transform:translate(-2px,-2px) rotate(-2deg)}
+.bgm-btn[aria-pressed="true"]{background:var(--ink);color:var(--yellow);box-shadow:4px 4px 0 var(--teal)}
+.bgm-btn .eq{display:none;gap:3px;align-items:flex-end;height:18px}
+.bgm-btn[aria-pressed="true"] .eq{display:inline-flex}
+.bgm-btn .eq i{width:4px;background:var(--yellow);border-radius:2px;animation:eq .8s ease-in-out infinite}
+.bgm-btn .eq i:nth-child(2){animation-delay:-.3s}.bgm-btn .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.bgm-btn .tip{position:absolute;left:0;bottom:calc(100% + 10px);width:250px;font-family:'Gaegu';font-weight:700;font-size:16px;line-height:1.35;
+  background:#fffdf7;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;box-shadow:3px 3px 0 var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
+.bgm-btn:hover .tip,.bgm-btn:focus-visible .tip{opacity:1}
+@media (max-width:600px){.bgm-btn{font-size:16px;padding:8px 14px}}
+
+/* 페이지 넘기기 */
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px}
+.pager button{font-family:'Jua';font-size:19px;border:3px solid var(--ink);background:var(--yellow);border-radius:14px;padding:10px 18px;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.pager button:disabled{opacity:.3;cursor:default}
+footer{position:relative;z-index:1;text-align:center;padding:24px;font-size:17px;color:var(--ink2)}
+@media (max-width:600px){body{font-size:19px}.bubble{padding-left:70px}.hero .seal-big{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="memphis" aria-hidden="true">
+  <span class="m-tri" style="left:4%;top:22%"></span>
+  <span class="m-circle" style="right:6%;top:38%;animation-delay:-2s"></span>
+  <span class="m-ring" style="left:7%;top:68%;animation-delay:-4s"></span>
+  <span class="m-dots" style="right:3%;top:76%"></span>
+  <span class="m-rect" style="right:12%;top:12%;animation-delay:-6s"></span>
+  <span class="m-zig" style="left:2%;top:45%;animation-delay:-3s"><svg viewBox="0 0 130 30" width="130" height="30"><path d="M2 22 L18 6 L34 22 L50 6 L66 22 L82 6 L98 22 L114 6 L128 20" fill="none" stroke="#ff5fa2" stroke-width="7" stroke-linejoin="round"/><path d="M2 22 L18 6 L34 22 L50 6 L66 22 L82 6 L98 22 L114 6 L128 20" fill="none" stroke="#1b1b1b" stroke-width="2"/></svg></span>
+  <span class="m-zig" style="right:4%;top:58%;animation-delay:-5s"><svg viewBox="0 0 130 30" width="130" height="30"><path d="M2 15 Q18 0 34 15 T66 15 T98 15 T128 15" fill="none" stroke="#2ec4b6" stroke-width="7"/><path d="M2 15 Q18 0 34 15 T66 15 T98 15 T128 15" fill="none" stroke="#1b1b1b" stroke-width="2"/></svg></span>
+</div>
+
+<header class="hero">
+  <span class="badge">🎹 초등학생을 위한 음악 백과사전</span>
+  <h1>라흐<em>마니노프</em></h1>
+  <p class="sub">큰 손의 거인 피아니스트, 세르게이 라흐마니노프를 만나요!</p>
+  <div class="seal-big">음악<br>탐험</div>
+  <svg class="mountains" viewBox="0 0 1200 250" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <filter id="ink" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="22"/><feGaussianBlur stdDeviation="2.2"/></filter>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".55"/><stop offset="1" stop-color="#1b1b1b" stop-opacity="0"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".85"/><stop offset="1" stop-color="#1b1b1b" stop-opacity=".05"/></linearGradient>
+    </defs>
+    <path filter="url(#ink)" fill="url(#g1)" d="M0 200 C120 120 180 90 260 140 C330 60 420 40 500 120 C560 70 640 30 720 110 C800 50 900 70 980 130 C1060 80 1130 100 1200 140 L1200 250 L0 250Z"/>
+    <path filter="url(#ink)" fill="url(#g2)" d="M0 240 C80 180 160 150 230 200 C300 120 380 110 440 190 C520 150 600 170 660 210 C760 140 860 130 940 200 C1020 160 1110 170 1200 215 L1200 250 L0 250Z"/>
+    <circle cx="1030" cy="60" r="34" fill="#c8102e" opacity=".85"/>
+    <g stroke="#1b1b1b" stroke-width="2" fill="none" opacity=".7"><path d="M180 60 q8 -8 16 0 q8 -8 16 0"/><path d="M230 40 q6 -6 12 0 q6 -6 12 0"/></g>
+  </svg>
+  <div class="keys" aria-hidden="true"></div>
+</header>
+
+<nav class="menu" aria-label="백과사전 메뉴"><div class="menu-inner" id="menu"></div></nav>
+
+<main id="main">
+<section class="page" id="who" data-title="라흐마니노프는 누구?" data-icon="🎩">
+  <h2 class="ink-title">라흐마니노프는 누구일까요? <span class="seal">라흐</span></h2>
+<figure class="illus"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="피아노 옆에 선 키 큰 라흐마니노프 아저씨">
+<defs><radialGradient id="w-who"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".22"/><stop offset="1" stop-color="#1b1b1b" stop-opacity="0"/></radialGradient></defs>
+<circle cx="175" cy="105" r="100" fill="url(#w-who)"/>
+<ellipse cx="160" cy="203" rx="135" ry="12" fill="#1b1b1b" opacity=".18"/>
+<path d="M22 50 L46 10 L70 50Z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="3"/>
+<circle cx="288" cy="42" r="16" fill="#ff5fa2" stroke="#1b1b1b" stroke-width="3"/>
+<path d="M250 190 l10 -10 l10 10 l10 -10 l10 10" fill="none" stroke="#2ec4b6" stroke-width="5" stroke-linejoin="round"/>
+<g stroke="#1b1b1b" stroke-width="3">
+ <rect x="30" y="118" width="118" height="70" rx="8" fill="#1b1b1b"/>
+ <rect x="30" y="118" width="118" height="18" rx="3" fill="#fffdf7"/>
+ <path d="M44 118v12M58 118v12M72 118v12M86 118v12M100 118v12M114 118v12M128 118v12" stroke-width="5"/>
+ <rect x="40" y="188" width="10" height="14" fill="#1b1b1b"/><rect x="128" y="188" width="10" height="14" fill="#1b1b1b"/>
+ <rect x="190" y="160" width="13" height="42" rx="4" fill="#3a3a3a"/><rect x="207" y="160" width="13" height="42" rx="4" fill="#3a3a3a"/>
+ <rect x="178" y="94" width="54" height="74" rx="18" fill="#1b1b1b"/>
+ <path d="M197 95 L205 128 L213 95Z" fill="#fffdf7"/>
+ <path d="M196 99 L205 104 L196 109Z M214 99 L205 104 L214 109Z" fill="#c8102e"/>
+ <path d="M182 112 Q160 118 146 126" fill="none" stroke-width="12" stroke-linecap="round"/>
+ <path d="M182 112 Q160 118 146 126" fill="none" stroke="#1b1b1b" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="144" cy="127" r="7" fill="#ffe0c2"/>
+ <circle cx="177" cy="70" r="6" fill="#ffe0c2"/><circle cx="233" cy="70" r="6" fill="#ffe0c2"/>
+ <circle cx="205" cy="66" r="28" fill="#ffe0c2"/>
+ <path d="M177 60 Q178 35 205 35 Q232 35 233 60 Q222 48 205 48 Q188 48 177 60Z" fill="#3a3a3a"/>
+</g>
+<circle cx="196" cy="68" r="3.5" fill="#1b1b1b"/><circle cx="214" cy="68" r="3.5" fill="#1b1b1b"/>
+<ellipse cx="189" cy="78" rx="5" ry="3" fill="#ff5fa2" opacity=".7"/><ellipse cx="221" cy="78" rx="5" ry="3" fill="#ff5fa2" opacity=".7"/>
+<path d="M197 80 Q205 88 213 80" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<text x="92" y="88" font-family="Jua" font-size="34" fill="#8b5cf6" stroke="#1b1b1b" stroke-width="1.5">♪</text>
+<text x="252" y="120" font-family="Jua" font-size="30" fill="#ff5fa2" stroke="#1b1b1b" stroke-width="1.5">♫</text>
+</svg></figure>
+  <p class="lead">아주 먼 옛날, 러시아에 피아노를 정말 멋지게 치는 키 큰 아저씨가 살았어요. 그 아저씨의 이름은 바로 <b>세르게이 라흐마니노프</b>랍니다! 🎹</p>
+
+  <div class="bubble">
+    이름이 조금 길지요? 선생님이랑 천천히 읽어 봐요.<br>
+    <b>세르게이</b> (세-르-게-이) · <b>라흐마니노프</b> (라-흐-마-니-노-프)<br>
+    "라흐"에서 "흐"는 목에서 바람이 살짝 나오듯 부드럽게 읽으면 된답니다. 친구들은 줄여서 "라흐"라고 부르기도 해요.
+  </div>
+
+  <h3>라흐마니노프는 세 가지 일을 했어요</h3>
+  <div class="grid">
+    <div class="card pink">
+      <span class="emoji-big">🎹</span>
+      <h3>피아니스트</h3>
+      <p>피아노를 치는 사람이에요. 라흐마니노프는 세계에서 손꼽히는 피아노 연주자였어요. 미국과 유럽을 돌아다니며 많은 사람 앞에서 연주했답니다.</p>
+    </div>
+    <div class="card yellow">
+      <span class="emoji-big">🎼</span>
+      <h3>작곡가</h3>
+      <p>새로운 음악을 만드는 사람이에요. "피아노 협주곡 2번", "파가니니 주제에 의한 광시곡"처럼 지금도 사랑받는 곡을 많이 지었어요.</p>
+    </div>
+    <div class="card teal">
+      <span class="emoji-big">🎻</span>
+      <h3>지휘자</h3>
+      <p>오케스트라(여러 악기가 함께 연주하는 큰 악단) 앞에서 손과 막대로 음악을 이끄는 사람이에요. 라흐마니노프는 지휘도 아주 잘했어요.</p>
+    </div>
+  </div>
+
+  <h3>한눈에 보는 프로필</h3>
+  <div class="grid">
+    <div class="card purple">
+      <h3>📋 라흐마니노프 카드</h3>
+      <p><span class="tag">이름</span> 세르게이 라흐마니노프</p>
+      <p><span class="tag">태어난 날</span> 1873년 4월 1일 (만우절이에요!)</p>
+      <p><span class="tag">태어난 곳</span> 러시아 노브고로드 근처의 시골 마을</p>
+      <p><span class="tag">세상을 떠난 날</span> 1943년 3월 28일, 미국 베벌리힐스</p>
+    </div>
+    <div class="card white">
+      <h3>🌟 특별한 점</h3>
+      <p><span class="tag">키</span> 거의 2미터! 문을 지날 때 고개를 숙였을지도 몰라요.</p>
+      <p><span class="tag">손</span> 아주아주 커다란 손</p>
+      <p><span class="tag">좋아한 소리</span> 교회의 종소리 🔔</p>
+      <p><span class="tag">대표곡</span> 피아노 협주곡 2번</p>
+    </div>
+  </div>
+
+  <div class="fact"><b>알쏭달쏭 사실!</b> 라흐마니노프는 손이 정말 커서, 한 손으로 건반 12~13개쯤을 한 번에 짚을 수 있었다고 전해져요. "도"부터 다음 "솔" 근처까지래요! 여러분 손으로는 몇 개까지 닿는지 피아노에서 한번 재어 볼까요? ✋</div>
+
+  <dl class="glossary">
+    <dt>피아니스트</dt><dd>피아노를 연주하는 사람</dd>
+    <dt>작곡가</dt><dd>음악을 새로 만드는 사람</dd>
+    <dt>지휘자</dt><dd>오케스트라 앞에서 음악을 이끄는 사람</dd>
+    <dt>협주곡</dt><dd>피아노 같은 악기 하나가 오케스트라와 함께 주인공처럼 연주하는 곡</dd>
+  </dl>
+
+  <div class="quiz" data-answer="b">
+    <p class="q">라흐마니노프가 하지 않은 일은 무엇일까요?</p>
+    <button data-choice="a">피아노 연주하기</button>
+    <button data-choice="b">그림 그리는 화가</button>
+    <button data-choice="c">오케스트라 지휘하기</button>
+    <p class="explain">정답은 "그림 그리는 화가"예요! 라흐마니노프는 피아니스트, 작곡가, 지휘자였어요. 화가는 아니었답니다. 🎨</p>
+  </div>
+</section>
+<section class="page" id="child" data-title="어린 시절 이야기" data-icon="🔔">
+  <h2 class="ink-title">어린 시절 이야기</h2>
+<figure class="illus"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="할머니 손을 잡고 교회 종소리를 듣는 꼬마 세르게이">
+<defs><radialGradient id="w-child"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".2"/><stop offset="1" stop-color="#1b1b1b" stop-opacity="0"/></radialGradient></defs>
+<circle cx="110" cy="110" r="105" fill="url(#w-child)"/>
+<ellipse cx="160" cy="204" rx="140" ry="12" fill="#1b1b1b" opacity=".18"/>
+<g stroke="#1b1b1b" stroke-width="3">
+ <rect x="35" y="102" width="86" height="96" fill="#fffdf7"/>
+ <path d="M42 102 Q78 30 114 102Z" fill="#2ec4b6"/>
+ <path d="M78 36 V14 M70 22 H86" fill="none" stroke-width="4"/>
+ <path d="M66 198 V160 Q78 144 90 160 V198" fill="#8b5cf6"/>
+ <circle cx="78" cy="125" r="9" fill="#ffd23f"/>
+ <path d="M238 92 Q238 52 262 52 Q286 52 286 92 L294 104 L230 104Z" fill="#ffd23f"/>
+ <circle cx="262" cy="110" r="7" fill="#1b1b1b"/>
+ <path d="M262 52 V40" stroke-width="4"/>
+ <rect x="190" y="150" width="26" height="48" rx="8" fill="#ff5fa2"/>
+ <path d="M226 198 L236 140 Q246 122 258 140 L268 198Z" fill="#8b5cf6"/>
+ <circle cx="203" cy="136" r="15" fill="#ffe0c2"/>
+ <path d="M188 132 Q190 116 203 116 Q217 116 218 132 Q210 124 203 126 Q196 124 188 132Z" fill="#6b4a2b"/>
+ <circle cx="247" cy="118" r="17" fill="#ffe0c2"/>
+ <path d="M228 124 Q226 96 247 96 Q268 96 266 124 Q262 104 247 104 Q232 104 228 124Z" fill="#c8102e"/>
+ <path d="M215 162 Q225 168 236 158" fill="none" stroke-width="5" stroke-linecap="round"/>
+</g>
+<circle cx="198" cy="137" r="2.5" fill="#1b1b1b"/><circle cx="208" cy="137" r="2.5" fill="#1b1b1b"/>
+<path d="M199 143 Q203 147 207 143" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="241" cy="119" r="2.5" fill="#1b1b1b"/><circle cx="253" cy="119" r="2.5" fill="#1b1b1b"/>
+<path d="M242 126 Q247 130 252 126" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M210 64 q-8 -10 0 -20 M300 64 q8 -10 0 -20 M200 72 q-14 -16 0 -34 M310 72 q14 -16 0 -34" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<text x="128" y="44" font-family="Jua" font-size="24" fill="#1b1b1b">딩~ 동~</text>
+</svg></figure>
+  <p class="lead">옛날 옛날, 러시아의 넓은 시골에 작은 남자아이가 살았어요. 그 아이의 이름은 세르게이 라흐마니노프랍니다. <span class="seal">라흐</span></p>
+
+  <div class="bubble">자, 이야기책을 한 장씩 넘기듯이 라흐마니노프의 어린 시절을 함께 보러 가요!</div>
+
+  <div class="grid">
+    <div class="card pink">
+      <span class="emoji-big">🏡</span>
+      <h3>첫째 장면: 시골 집</h3>
+      <p>라흐마니노프는 <b>1873년 4월 1일</b>, 러시아 노브고로드 근처 시골에서 태어났어요.</p>
+      <p>집 둘레에는 넓은 들판과 숲이 있었답니다. 아이는 자연 속에서 뛰어놀며 자랐어요.</p>
+      <span class="tag">1873년</span> <span class="tag">러시아</span>
+    </div>
+
+    <div class="card yellow">
+      <span class="emoji-big">🔔</span>
+      <h3>둘째 장면: 할머니와 종소리</h3>
+      <p>라흐마니노프는 할머니 손을 잡고 교회에 자주 갔어요.</p>
+      <p>교회에서는 "댕그랑~ 뎅~" 커다란 종이 울렸지요. 아이는 그 종소리가 정말 좋았답니다.</p>
+      <p>나중에 어른이 되어 만든 곡에도 종소리 같은 소리가 많이 나온대요.</p>
+    </div>
+
+    <div class="card teal">
+      <span class="emoji-big">🎹</span>
+      <h3>셋째 장면: 처음 만난 피아노</h3>
+      <p>어린 라흐마니노프는 집에서 처음 피아노를 배웠어요.</p>
+      <p>건반을 누르면 예쁜 소리가 나는 게 신기했지요. 음악에 재능(타고난 솜씨)이 있다는 걸 사람들이 알게 되었답니다.</p>
+    </div>
+
+    <div class="card purple">
+      <span class="emoji-big">⛸</span>
+      <h3>넷째 장면: 놀기 좋아한 아이</h3>
+      <p>가족이 큰 도시로 이사한 뒤, 라흐마니노프는 음악 학교에 다녔어요.</p>
+      <p>그런데 공부를 빼먹고 몰래 놀러 다닌 적이 많았대요! 그래서 성적표가 엉망이 되기도 했답니다.</p>
+      <p>개구쟁이였던 거예요.</p>
+    </div>
+
+    <div class="card white">
+      <span class="emoji-big">⏰</span>
+      <h3>다섯째 장면: 즈베레프 선생님 집</h3>
+      <p>걱정한 어른들은 라흐마니노프를 모스크바의 <b>즈베레프 선생님</b> 집으로 보냈어요.</p>
+      <p>그 집에서는 아주 엄격하게(규칙을 꼭 지키게) 공부했어요. 아침 일찍 일어나 피아노를 연습해야 했지요.</p>
+      <p>힘들었지만, 이때 실력이 쑥쑥 자랐답니다.</p>
+    </div>
+
+    <div class="card pink">
+      <span class="emoji-big">🏅</span>
+      <h3>여섯째 장면: 금메달 졸업</h3>
+      <p>열심히 노력한 라흐마니노프는 <b>1892년</b> 모스크바 음악원을 졸업했어요.</p>
+      <p>게다가 아주 뛰어난 학생에게 주는 <b>금메달</b>까지 받았답니다!</p>
+      <span class="tag">1892년</span> <span class="tag">금메달</span>
+    </div>
+  </div>
+
+  <div class="fact"><b>알쏭달쏭 사실!</b> 놀기 좋아하던 개구쟁이가 엄격한 연습 끝에 금메달 졸업생이 되었어요. 꾸준한 연습은 정말 힘이 세답니다!</div>
+
+  <ol class="timeline">
+    <li><b>1873년</b> 러시아 시골에서 태어났어요.</li>
+    <li><b>어린 시절</b> 할머니와 교회에 다니며 종소리를 좋아했어요.</li>
+    <li><b>소년 시절</b> 모스크바 즈베레프 선생님 집에서 엄격하게 연습했어요.</li>
+    <li><b>1892년</b> 모스크바 음악원을 금메달로 졸업했어요.</li>
+  </ol>
+
+  <dl class="glossary">
+    <dt>음악원</dt><dd>음악을 깊이 배우는 학교예요.</dd>
+    <dt>엄격하다</dt><dd>규칙을 아주 꼭 지키게 하는 거예요.</dd>
+    <dt>졸업</dt><dd>학교 공부를 모두 마치는 거예요.</dd>
+  </dl>
+
+  <div class="quiz" data-answer="b">
+    <p class="q">어린 라흐마니노프가 할머니와 교회에 가서 특히 좋아했던 것은 무엇일까요?</p>
+    <button data-choice="a">맛있는 빵</button>
+    <button data-choice="b">교회 종소리</button>
+    <button data-choice="c">예쁜 그림</button>
+    <p class="explain">정답은 종소리예요! 라흐마니노프는 교회 종소리를 아주 좋아했고, 그 소리는 나중에 그의 음악 속에도 들어갔답니다. 🔔</p>
+  </div>
+</section>
+<section class="page" id="hands" data-title="거인의 큰 손" data-icon="🤚">
+  <h2 class="ink-title">거인의 큰 손 <span class="seal">라흐</span></h2>
+<figure class="illus"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="건반 열두 개를 한 번에 짚는 커다란 손">
+<defs><radialGradient id="w-hands"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".2"/><stop offset="1" stop-color="#1b1b1b" stop-opacity="0"/></radialGradient></defs>
+<circle cx="160" cy="80" r="100" fill="url(#w-hands)"/>
+<g stroke="#1b1b1b" stroke-width="3">
+ <rect x="14" y="140" width="292" height="62" rx="6" fill="#fffdf7"/>
+ <path d="M36.5 140v62M59 140v62M81.5 140v62M104 140v62M126.5 140v62M149 140v62M171.5 140v62M194 140v62M216.5 140v62M239 140v62M261.5 140v62M284 140v62" fill="none" stroke-width="2.5"/>
+</g>
+<g fill="#1b1b1b"><rect x="29" y="140" width="14" height="36"/><rect x="52" y="140" width="14" height="36"/><rect x="97" y="140" width="14" height="36"/><rect x="119" y="140" width="14" height="36"/><rect x="142" y="140" width="14" height="36"/><rect x="187" y="140" width="14" height="36"/><rect x="209" y="140" width="14" height="36"/><rect x="254" y="140" width="14" height="36"/><rect x="277" y="140" width="14" height="36"/></g>
+<g stroke-linecap="round" fill="none">
+ <path d="M112 92 L28 150 M134 70 L104 150 M158 64 L160 150 M182 70 L216 150 M204 88 L272 150" stroke="#1b1b1b" stroke-width="26"/>
+ <path d="M112 92 L28 150 M134 70 L104 150 M158 64 L160 150 M182 70 L216 150 M204 88 L272 150" stroke="#ffe0c2" stroke-width="20"/>
+</g>
+<ellipse cx="158" cy="86" rx="56" ry="40" fill="#ffe0c2" stroke="#1b1b1b" stroke-width="3"/>
+<path d="M136 30 q4 -10 8 0 M150 24 q4 -10 8 0 M164 24 q4 -10 8 0" fill="none" stroke="#ff5fa2" stroke-width="3" stroke-linecap="round"/>
+<circle cx="146" cy="84" r="3.5" fill="#1b1b1b"/><circle cx="170" cy="84" r="3.5" fill="#1b1b1b"/>
+<ellipse cx="138" cy="94" rx="6" ry="3.5" fill="#ff5fa2" opacity=".7"/><ellipse cx="178" cy="94" rx="6" ry="3.5" fill="#ff5fa2" opacity=".7"/>
+<path d="M150 96 Q158 104 166 96" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<path d="M28 212 H272 M28 206 V216 M272 206 V216" stroke="#c8102e" stroke-width="4" fill="none"/>
+<path d="M24 34 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6Z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="2.5"/>
+<text x="218" y="40" font-family="Jua" font-size="22" fill="#1b1b1b">건반 12개!</text>
+<circle cx="292" cy="80" r="12" fill="#2ec4b6" stroke="#1b1b1b" stroke-width="3"/>
+</svg></figure>
+  <p class="lead">라흐마니노프는 키도 크고 손도 아주 아주 컸어요. 그 큰 손으로 피아노를 치면 마치 거인이 건반 위를 걸어가는 것 같았답니다! 🎹</p>
+
+  <div class="grid">
+    <div class="card teal">
+      <span class="emoji-big">🦒</span>
+      <h3>2미터 가까운 큰 키</h3>
+      <p>라흐마니노프의 키는 거의 2미터나 되었다고 해요. 교실 문 높이와 비슷하지요! 사람들 사이에 서 있으면 머리 하나가 쑥 올라와 있었답니다.</p>
+    </div>
+    <div class="card pink">
+      <span class="emoji-big">🖐</span>
+      <h3>엄청나게 큰 손</h3>
+      <p>손가락도 길고 손바닥도 넓었어요. 한 손을 쫙 펴면 건반 12~13개를 한 번에 짚었다고 전해져요. 보통 어른은 8~9개 정도랍니다.</p>
+    </div>
+    <div class="card yellow">
+      <span class="emoji-big">🎹</span>
+      <h3>도에서 저 위 솔까지!</h3>
+      <p>‘도’를 엄지로 누르고, 새끼손가락은 한 옥타브(같은 음이 다시 나오는 8칸 거리)를 넘어 다음 ‘솔’ 근처까지 닿았대요.</p>
+    </div>
+  </div>
+
+  <div class="bubble">여러분, 피아노 앞에서 손을 쫙 펴 보세요. 몇 개의 하얀 건반까지 닿나요? 라흐마니노프는 우리보다 훨씬 멀리 닿았을 거예요! 😊</div>
+
+  <h2 class="ink-title">✏️ 내 손과 비교해 봐요</h2>
+  <div class="grid">
+    <div class="card white">
+      <span class="emoji-big">📏</span>
+      <h3>자 대보기 활동</h3>
+      <p>1. 종이 위에 손을 쫙 펴서 올려요.<br>
+      2. 엄지 끝에서 새끼손가락 끝까지 자로 재요.<br>
+      3. 친구들과 길이를 비교해 봐요.<br>
+      4. 라흐마니노프의 손은 약 30센티미터쯤 닿았다고 해요. 우리 자 하나 길이만큼이에요!</p>
+    </div>
+    <div class="card purple">
+      <span class="emoji-big">✋</span>
+      <h3>손 그려 보기</h3>
+      <p>종이에 내 손을 따라 그려요. 그 옆에 30센티미터 자를 놓아 보세요. 거인의 손이 얼마나 큰지 눈으로 볼 수 있어요!</p>
+    </div>
+  </div>
+  <p><span class="tag">준비물: 자</span> <span class="tag">종이</span> <span class="tag">연필</span> <span class="tag">친구</span></p>
+
+  <div class="fact"><b>알쏭달쏭 사실!</b> 손 크기는 정확히 잰 기록이 남아 있지 않아요. 그래서 "건반 12~13개를 짚었다고 전해져요"라고 말한답니다. 그래도 아주 컸던 건 분명해요!</div>
+
+  <h2 class="ink-title">🎼 그래서 곡이 어려워요</h2>
+  <div class="grid">
+    <div class="card pink">
+      <h3>쫙 벌리는 화음</h3>
+      <p>라흐마니노프는 자기 손에 맞춰 곡을 썼어요. 그래서 화음(여러 음을 한꺼번에 누르는 소리)이 아주 넓게 퍼져 있어요. 손이 작은 사람은 나눠서 쳐야 할 때도 있답니다.</p>
+    </div>
+    <div class="card yellow">
+      <h3>음표가 아주 많아요</h3>
+      <p>피아노 협주곡 3번은 세상에서 가장 어려운 곡 중 하나로 손꼽혀요. 손가락이 쉴 틈 없이 바쁘게 움직여야 해요.</p>
+    </div>
+  </div>
+
+  <h2 class="ink-title">⏰ 피아니스트의 연습 습관</h2>
+  <p>라흐마니노프는 어릴 때 즈베레프 선생님 집에서 아침 일찍 일어나 엄격하게 연습했어요. 어른이 되어 미국에서 연주 여행을 다닐 때도 꾸준히 연습하는 습관을 지켰답니다. 아무리 큰 손을 가졌어도, 매일 연습해야 멋진 연주를 할 수 있어요! 💪</p>
+
+  <dl class="glossary">
+    <dt>옥타브</dt><dd>‘도’에서 다음 ‘도’까지의 거리. 하얀 건반 8개예요.</dd>
+    <dt>화음</dt><dd>여러 음을 한꺼번에 눌러서 내는 소리.</dd>
+    <dt>피아니스트</dt><dd>피아노를 연주하는 사람.</dd>
+  </dl>
+
+  <div class="quiz" data-answer="b">
+    <p class="q">라흐마니노프는 한 손으로 건반을 몇 개쯤 짚었다고 전해질까요?</p>
+    <button data-choice="a">5개쯤</button>
+    <button data-choice="b">12~13개쯤</button>
+    <button data-choice="c">30개쯤</button>
+    <p class="explain">정답은 12~13개예요! 도에서 다음 옥타브의 솔 근처까지 닿았대요. 🖐</p>
+  </div>
+</section>
+<section class="page" id="music" data-title="유명한 음악 듣기" data-icon="🎼">
+  <h2 class="ink-title">유명한 음악 듣기 <span class="seal">라흐</span></h2>
+<figure class="illus"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="음표가 둥실둥실 날아오르는 축음기">
+<defs><radialGradient id="w-music"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".2"/><stop offset="1" stop-color="#1b1b1b" stop-opacity="0"/></radialGradient></defs>
+<circle cx="140" cy="115" r="100" fill="url(#w-music)"/>
+<ellipse cx="150" cy="204" rx="130" ry="12" fill="#1b1b1b" opacity=".18"/>
+<path d="M190 120 C220 60 250 140 280 70 S 300 40 310 30" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+<g stroke="#1b1b1b" stroke-width="3">
+ <rect x="50" y="146" width="112" height="52" rx="6" fill="#2ec4b6"/>
+ <ellipse cx="106" cy="146" rx="50" ry="10" fill="#1b1b1b"/>
+ <circle cx="106" cy="146" r="5" fill="#ff5fa2"/>
+ <path d="M150 146 L150 120 L132 104" fill="none" stroke-width="5" stroke-linecap="round"/>
+ <path d="M130 108 L146 96 L206 34 Q250 52 226 104 Z" fill="#ff5fa2"/>
+ <path d="M206 34 Q250 52 226 104 Q206 70 206 34Z" fill="#ffd23f"/>
+ <circle cx="80" cy="172" r="6" fill="#fffdf7"/><circle cx="132" cy="172" r="6" fill="#fffdf7"/>
+</g>
+<circle cx="168" cy="72" r="3.5" fill="#1b1b1b"/><circle cx="186" cy="64" r="3.5" fill="#1b1b1b"/>
+<path d="M172 84 Q182 86 188 76" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<g font-family="Jua" stroke="#1b1b1b" stroke-width="1.5">
+ <text x="236" y="150" font-size="40" fill="#8b5cf6">♪</text>
+ <text x="262" y="66" font-size="36" fill="#ffd23f">♫</text>
+ <text x="190" y="30" font-size="28" fill="#2ec4b6">♩</text>
+ <text x="282" y="130" font-size="30" fill="#ff5fa2">♬</text>
+</g>
+<path d="M20 60 L44 28 L60 60Z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="3"/>
+<circle cx="30" cy="112" r="10" fill="#8b5cf6" stroke="#1b1b1b" stroke-width="3"/>
+</svg></figure>
+  <p class="lead">라흐마니노프는 아주 많은 곡을 만들었어요. 그중에서 세계 사람들이 가장 사랑하는 여섯 곡을 소개할게요. 곡마다 어떤 그림이 떠오르는지 함께 상상해 봐요! 🎧</p>
+
+  <div class="bubble">음악을 들을 때는 "정답"이 없어요. 여러분 마음에 떠오르는 그림이 바로 정답이랍니다. 🌈</div>
+
+  <div class="grid">
+    <div class="card pink">
+      <span class="emoji-big">🔔</span>
+      <h3>전주곡 올림다단조</h3>
+      <p><span class="tag">무거워요</span> <span class="tag">크고 힘차요</span> <span class="tag">종소리</span></p>
+      <p>젊은 라흐마니노프를 유명하게 만든 피아노 곡이에요. 처음에 "쿵, 쿵, 쿵!" 하고 커다란 소리 세 번이 울려요.</p>
+      <p><b>상상 그림:</b> 커다란 교회 종탑에서 무거운 종이 천천히 울리는 모습이에요. 어린 라흐마니노프가 할머니와 듣던 종소리가 생각나지요?</p>
+    </div>
+
+    <div class="card yellow">
+      <span class="emoji-big">🌅</span>
+      <h3>피아노 협주곡 2번</h3>
+      <p><span class="tag">다시 힘내요</span> <span class="tag">따뜻해요</span> <span class="tag">벅차요</span></p>
+      <p>협주곡(피아노와 오케스트라가 함께 연주하는 곡)이에요. 마음이 아팠던 라흐마니노프가 다시 일어나서 1901년에 만든 곡이랍니다.</p>
+      <p><b>상상 그림:</b> 깜깜한 밤이 지나고 해가 천천히 떠오르는 바다. 파도가 점점 크게 출렁여요.</p>
+    </div>
+
+    <div class="card teal">
+      <span class="emoji-big">🏔</span>
+      <h3>피아노 협주곡 3번</h3>
+      <p><span class="tag">어려워요</span> <span class="tag">멋져요</span> <span class="tag">모험</span></p>
+      <p>1909년, 미국 연주 여행을 위해 만든 곡이에요. 손가락이 쉴 틈 없이 움직여야 해서 아주 어려운 곡으로 유명하답니다.</p>
+      <p><b>상상 그림:</b> 높고 험한 산을 한 걸음씩 오르는 등산가. 마지막에 꼭대기에 올라 "야호!" 외쳐요.</p>
+    </div>
+
+    <div class="card purple">
+      <span class="emoji-big">💫</span>
+      <h3>파가니니 광시곡 18번 변주</h3>
+      <p><span class="tag">아름다워요</span> <span class="tag">꿈같아요</span> <span class="tag">부드러워요</span></p>
+      <p>1934년에 만든 곡이에요. 변주(하나의 가락을 여러 모양으로 바꾸어 연주하는 것)가 많은데, 그중 18번째가 가장 사랑받아요.</p>
+      <p><b>상상 그림:</b> 별이 가득한 밤하늘을 날아가는 풍선. 마음이 몽글몽글해져요.</p>
+    </div>
+
+    <div class="card white">
+      <span class="emoji-big">🎤</span>
+      <h3>보칼리즈</h3>
+      <p><span class="tag">조용해요</span> <span class="tag">슬퍼요</span> <span class="tag">노래</span></p>
+      <p>가사(노래 말)가 하나도 없는 노래예요. 노래하는 사람이 "아~" 하는 소리로만 불러요.</p>
+      <p><b>상상 그림:</b> 비 오는 날 창가에 앉아 창밖을 바라보는 아이. 말은 없지만 마음이 전해져요.</p>
+    </div>
+
+    <div class="card pink">
+      <span class="emoji-big">💃</span>
+      <h3>교향적 무곡</h3>
+      <p><span class="tag">춤춰요</span> <span class="tag">신비로워요</span> <span class="tag">마지막 곡</span></p>
+      <p>1940년에 만든 라흐마니노프의 마지막 작품이에요. 무곡은 "춤곡"이라는 뜻이랍니다.</p>
+      <p><b>상상 그림:</b> 오래된 성의 큰 방에서 사람들이 빙글빙글 춤을 추어요. 가끔은 으스스한 그림자도 함께 춤춰요.</p>
+    </div>
+  </div>
+
+  <h2 class="ink-title">음악 잘 듣는 꿀팁 🍯</h2>
+  <div class="grid">
+    <div class="card yellow">
+      <span class="emoji-big">😌</span>
+      <h3>눈 감고 듣기</h3>
+      <p>눈을 감으면 귀가 더 밝아져요. 머릿속에 그림이 저절로 그려진답니다.</p>
+    </div>
+    <div class="card teal">
+      <span class="emoji-big">🖍</span>
+      <h3>그림으로 그리기</h3>
+      <p>음악을 들으며 떠오르는 색과 모양을 종이에 그려 보세요.</p>
+    </div>
+    <div class="card purple">
+      <span class="emoji-big">👂</span>
+      <h3>악기 찾기</h3>
+      <p>피아노 소리가 나올 때와 오케스트라 소리가 나올 때를 구별해 봐요.</p>
+    </div>
+    <div class="card white">
+      <span class="emoji-big">💬</span>
+      <h3>느낌 말하기</h3>
+      <p>"신나요", "슬퍼요"처럼 들은 느낌을 가족에게 말해 보세요.</p>
+    </div>
+  </div>
+
+  <div class="fact"><b>알쏭달쏭 사실!</b> 피아노 협주곡 2번은 라흐마니노프가 다시 힘을 내도록 도와준 니콜라이 달 박사에게 바친 곡이에요. 고마운 마음을 음악 선물로 전한 거랍니다. 🎁</div>
+
+  <dl class="glossary">
+    <dt>협주곡</dt><dd>혼자 주인공이 되는 악기(예: 피아노)와 오케스트라가 함께 연주하는 곡</dd>
+    <dt>전주곡</dt><dd>짧은 피아노 곡의 한 종류</dd>
+    <dt>변주</dt><dd>같은 가락을 여러 모양으로 바꾸어 연주하는 것</dd>
+    <dt>무곡</dt><dd>춤을 출 때 쓰는 곡, 춤곡</dd>
+  </dl>
+
+  <div class="quiz" data-answer="c">
+    <p class="q">가사가 하나도 없이 "아~" 소리로만 부르는 라흐마니노프의 노래는 무엇일까요?</p>
+    <button data-choice="a">교향적 무곡</button>
+    <button data-choice="b">피아노 협주곡 3번</button>
+    <button data-choice="c">보칼리즈</button>
+    <p class="explain">정답은 보칼리즈예요! 말이 없어도 목소리만으로 마음을 전하는 노래랍니다.</p>
+  </div>
+</section>
+<section class="page" id="comeback" data-title="다시 일어선 이야기" data-icon="🌱">
+  <h2 class="ink-title">다시 일어선 이야기</h2>
+<figure class="illus"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="비가 그친 뒤 무지개 아래에서 쑥쑥 자라는 새싹">
+<defs><radialGradient id="w-come"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".2"/><stop offset="1" stop-color="#1b1b1b" stop-opacity="0"/></radialGradient></defs>
+<circle cx="160" cy="120" r="100" fill="url(#w-come)"/>
+<g fill="none" stroke-width="12" stroke-linecap="round">
+ <path d="M60 170 A100 100 0 0 1 260 170" stroke="#ff5fa2"/>
+ <path d="M76 170 A84 84 0 0 1 244 170" stroke="#ffd23f"/>
+ <path d="M92 170 A68 68 0 0 1 228 170" stroke="#2ec4b6"/>
+</g>
+<g stroke="#1b1b1b" stroke-width="3">
+ <path d="M22 70 Q20 48 42 50 Q50 32 72 40 Q92 34 96 56 Q114 60 106 76 Z" fill="#d9d4c8"/>
+ <circle cx="270" cy="44" r="24" fill="#c8102e"/>
+ <path d="M118 166 H202 L192 204 H128 Z" fill="#ffd23f"/>
+ <path d="M114 160 H206 V170 H114 Z" fill="#ff5fa2"/>
+ <path d="M160 160 Q154 118 162 84" fill="none" stroke="#2ea44f" stroke-width="7" stroke-linecap="round"/>
+ <path d="M160 118 Q128 112 120 90 Q148 88 160 118Z" fill="#2ec4b6"/>
+ <path d="M162 98 Q190 94 200 72 Q172 70 162 98Z" fill="#2ec4b6"/>
+</g>
+<g stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"><path d="M40 86 l-4 10 M62 86 l-4 10 M84 86 l-4 10"/></g>
+<circle cx="262" cy="42" r="3" fill="#fff6e5"/><circle cx="278" cy="42" r="3" fill="#fff6e5"/>
+<path d="M263 52 Q270 58 277 52" fill="none" stroke="#fff6e5" stroke-width="3" stroke-linecap="round"/>
+<circle cx="152" cy="184" r="3" fill="#1b1b1b"/><circle cx="168" cy="184" r="3" fill="#1b1b1b"/>
+<path d="M154 192 Q160 197 166 192" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/>
+<text x="210" y="120" font-family="Jua" font-size="20" fill="#1b1b1b">힘내요!</text>
+</svg></figure>
+  <p class="lead">라흐마니노프에게도 아주아주 슬픈 날이 있었어요. 하지만 그는 다시 일어났답니다. 🌱</p>
+
+  <div class="grid">
+    <div class="card purple">
+      <span class="emoji-big">😢</span>
+      <h3>1897년, 속상한 첫 연주</h3>
+      <p>라흐마니노프는 열심히 <b>교향곡 1번</b>(오케스트라가 함께 연주하는 긴 곡)을 만들었어요. 그런데 처음 연주한 날, 연주가 잘되지 않았어요. 사람들은 곡을 좋아하지 않았고, 나쁜 말도 많이 했답니다.</p>
+    </div>
+    <div class="card white">
+      <span class="emoji-big">🌧</span>
+      <h3>몇 해 동안 멈춘 손</h3>
+      <p>라흐마니노프는 크게 <b>낙심</b>(마음이 푹 꺼질 만큼 실망함)했어요. "나는 이제 곡을 못 쓸 거야." 그렇게 생각하며 몇 년 동안 새 곡을 거의 쓰지 못했어요.</p>
+    </div>
+    <div class="card teal">
+      <span class="emoji-big">👨‍⚕</span>
+      <h3>달 박사님을 만나다</h3>
+      <p><b>니콜라이 달</b> 박사님은 마음을 돌봐 주는 의사 선생님이었어요. 박사님과 이야기를 나누면서 라흐마니노프는 조금씩 힘과 용기를 되찾았답니다.</p>
+    </div>
+    <div class="card yellow">
+      <span class="emoji-big">🎉</span>
+      <h3>1901년, 대성공!</h3>
+      <p>다시 힘을 낸 라흐마니노프는 <b>피아노 협주곡 2번</b>(피아노와 오케스트라가 함께하는 곡)을 완성했어요. 사람들은 큰 박수를 보냈어요! 그는 이 곡을 고마운 달 박사님께 <b>바쳤답니다</b>(선물로 드렸어요).</p>
+    </div>
+  </div>
+
+  <div class="bubble">여러분도 열심히 했는데 잘 안돼서 속상했던 적이 있나요? 그건 여러분이 부족해서가 아니에요. 라흐마니노프처럼 쉬었다가, 도와줄 사람에게 마음을 털어놓고, 다시 해 보면 돼요. 넘어져도 괜찮아요. 여러분은 다시 일어날 수 있어요. 🌱</div>
+
+  <div class="fact"><b>알쏭달쏭 사실!</b> 실패했던 교향곡 1번 뒤에 나온 피아노 협주곡 2번은, 지금은 세계에서 가장 사랑받는 피아노 곡 가운데 하나가 되었어요. 실패 다음에 가장 멋진 곡이 태어난 거예요!</div>
+
+  <h2 class="ink-title">그리운 고향 러시아</h2>
+  <p class="lead">1917년, 러시아에 큰 변화가 찾아왔어요.</p>
+
+  <div class="grid">
+    <div class="card pink">
+      <span class="emoji-big">🧳</span>
+      <h3>고향을 떠나다</h3>
+      <p>1917년 러시아에 <b>혁명</b>(나라의 모습이 한꺼번에 확 바뀌는 큰 사건)이 일어났어요. 나라가 몹시 어수선해지자, 라흐마니노프는 가족과 함께 러시아를 떠났어요. 그리고 다시는 고향에 돌아가지 못했답니다.</p>
+    </div>
+    <div class="card teal">
+      <span class="emoji-big">🎹</span>
+      <h3>미국에서 새 생활</h3>
+      <p>가족을 지키기 위해 라흐마니노프는 미국에서 <b>피아니스트</b>(피아노 연주자)로 열심히 연주 여행을 다녔어요. 많은 사람이 그의 연주를 듣고 감동했어요.</p>
+    </div>
+    <div class="card white">
+      <span class="emoji-big">🔔</span>
+      <h3>마음속 종소리</h3>
+      <p>멀리 떨어져 있어도 그는 러시아를 늘 <b>그리워했어요</b>(보고 싶어 했어요). 어릴 때 할머니와 듣던 교회 종소리, 넓은 들판을 마음에 품고 살았답니다.</p>
+    </div>
+  </div>
+
+  <div class="bubble">보고 싶은 사람이나 장소가 있으면 마음이 찡하지요? 그 마음은 아주 소중한 거예요. 라흐마니노프도 그리운 마음을 음악에 담았어요. 여러분도 그림이나 글, 노래로 마음을 표현해 보세요. 💛</div>
+
+  <ol class="timeline">
+    <li><b>1897년</b> 교향곡 1번 첫 연주가 실패했어요.</li>
+    <li><b>몇 년 동안</b> 슬퍼서 곡을 거의 쓰지 못했어요.</li>
+    <li><b>1901년</b> 달 박사님의 도움으로 피아노 협주곡 2번이 대성공!</li>
+    <li><b>1917년</b> 가족과 함께 러시아를 떠났어요.</li>
+  </ol>
+
+  <dl class="glossary">
+    <dt>낙심</dt><dd>바라던 일이 안돼서 마음이 푹 가라앉는 것</dd>
+    <dt>협주곡</dt><dd>한 악기(여기서는 피아노)와 오케스트라가 함께 연주하는 곡</dd>
+    <dt>혁명</dt><dd>나라의 모습이 짧은 시간에 크게 바뀌는 일</dd>
+    <dt>그리움</dt><dd>멀리 있는 것을 보고 싶어 하는 마음</dd>
+  </dl>
+
+  <div class="quiz" data-answer="b">
+    <p class="q">라흐마니노프가 피아노 협주곡 2번을 바친 사람은 누구일까요?</p>
+    <button data-choice="a">즈베레프 선생님</button>
+    <button data-choice="b">니콜라이 달 박사님</button>
+    <button data-choice="c">할머니</button>
+    <p class="explain">정답은 달 박사님! 슬픈 마음을 이겨 내도록 도와준 고마운 분께 곡을 선물했어요.</p>
+  </div>
+
+  <div class="quiz" data-answer="c">
+    <p class="q">1917년에 라흐마니노프는 어떻게 되었을까요?</p>
+    <button data-choice="a">처음으로 피아노를 배웠어요</button>
+    <button data-choice="b">모스크바 음악원을 졸업했어요</button>
+    <button data-choice="c">가족과 함께 러시아를 떠났어요</button>
+    <p class="explain">맞아요! 혁명이 일어나 고향을 떠났고, 다시 돌아가지 못했답니다.</p>
+  </div>
+
+  <p><span class="tag">#실패해도괜찮아</span> <span class="tag">#다시일어서기</span> <span class="tag">#그리운고향</span> <span class="seal">라흐</span></p>
+</section>
+<section class="page" id="timeline" data-title="한눈에 보는 연대표" data-icon="📜">
+  <h2 class="ink-title">한눈에 보는 연대표 <span class="seal">라흐</span></h2>
+<figure class="illus"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="러시아에서 미국까지 이어진 두루마리 연대표와 배">
+<defs><radialGradient id="w-time"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".2"/><stop offset="1" stop-color="#1b1b1b" stop-opacity="0"/></radialGradient></defs>
+<circle cx="160" cy="100" r="105" fill="url(#w-time)"/>
+<g stroke="#1b1b1b" stroke-width="3">
+ <rect x="34" y="40" width="252" height="86" fill="#fffaf0"/>
+ <rect x="22" y="32" width="16" height="102" rx="8" fill="#c8102e"/>
+ <rect x="282" y="32" width="16" height="102" rx="8" fill="#c8102e"/>
+ <path d="M60 92 Q110 60 160 92 T260 92" fill="none" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="5"/>
+ <circle cx="60" cy="92" r="9" fill="#ff5fa2"/><circle cx="160" cy="92" r="9" fill="#ffd23f"/><circle cx="260" cy="92" r="9" fill="#2ec4b6"/>
+ <path d="M54 76 Q60 56 66 76Z" fill="#2ec4b6" stroke-width="2.5"/>
+ <path d="M254 66 h12 v10 h-12z" fill="#8b5cf6" stroke-width="2.5"/>
+ <path d="M60 182 Q80 170 100 182 T140 182 T180 182 T220 182 T260 182" fill="none" stroke="#3a86ff" stroke-width="4"/>
+ <path d="M60 200 Q80 188 100 200 T140 200 T180 200 T220 200 T260 200" fill="none" stroke="#3a86ff" stroke-width="4" opacity=".6"/>
+ <path d="M120 170 H200 L188 186 H132 Z" fill="#ffd23f"/>
+ <path d="M160 170 V138" stroke-width="4"/>
+ <path d="M162 140 L190 166 H162Z" fill="#fffdf7"/>
+ <path d="M158 144 L136 166 H158Z" fill="#ff5fa2"/>
+</g>
+<g font-family="Jua" fill="#1b1b1b">
+ <text x="44" y="118" font-size="16">1873</text><text x="243" y="118" font-size="16">1943</text>
+ <text x="74" y="70" font-size="15">러시아</text><text x="220" y="70" font-size="15">미국</text>
+</g>
+<circle cx="150" cy="178" r="2.5" fill="#1b1b1b"/><circle cx="170" cy="178" r="2.5" fill="#1b1b1b"/>
+</svg></figure>
+  <p class="lead">라흐마니노프는 70년 가까이 살았어요. 어떤 일들이 있었는지 한 줄로 쭉 따라가 볼까요? 괄호 안의 나이도 함께 보아요!</p>
+
+  <div class="bubble">나이는 그해 생일(4월 1일)이 지난 뒤를 기준으로 셈했어요. 그러니 조금 다를 수도 있답니다. 🎂</div>
+
+  <ol class="timeline">
+    <li><b>1873년</b> <span class="tag">0살</span> 4월 1일, 러시아 노브고로드 근처 시골에서 태어났어요. 👶</li>
+    <li><b>어린 시절</b> <span class="tag">어린이</span> 할머니 손을 잡고 교회에 다니며 땡땡 울리는 종소리를 무척 좋아했어요. 🔔</li>
+    <li><b>모스크바 시절</b> <span class="tag">10대</span> 즈베레프 선생님 집에서 살며 아주 엄격하게(규칙이 무척 까다롭게) 피아노를 배웠어요. 🎹</li>
+    <li><b>1892년</b> <span class="tag">19살</span> 모스크바 음악원을 졸업하며 금메달을 받았어요. 같은 무렵 <b>전주곡 올림다단조</b>로 유명해졌답니다. 🥇</li>
+    <li><b>1897년</b> <span class="tag">24살</span> 교향곡 1번을 처음 연주했는데 실패했어요. 너무 속상해서 몇 년 동안 곡을 쓰지 못했어요. 😢</li>
+    <li><b>1901년</b> <span class="tag">28살</span> 달 박사님의 도움으로 힘을 되찾고 <b>피아노 협주곡 2번</b>을 발표해 대성공! 이 곡을 달 박사님께 바쳤어요. 🌈</li>
+    <li><b>1902년</b> <span class="tag">29살</span> 나탈리야와 결혼했어요. 나중에 딸 이리나와 타티아나가 태어났답니다. 💍</li>
+    <li><b>1909년</b> <span class="tag">36살</span> 미국 연주 여행을 위해 <b>피아노 협주곡 3번</b>을 만들었어요. 🚢</li>
+    <li><b>1917년</b> <span class="tag">44살</span> 러시아 혁명(나라가 크게 뒤집힌 사건) 뒤, 가족과 함께 러시아를 떠났어요. 다시는 고향에 돌아가지 못했어요. 🧳</li>
+    <li><b>1934년</b> <span class="tag">61살</span> <b>파가니니 주제에 의한 광시곡</b>을 만들었어요. 18번 변주가 특히 유명해요. 🎻</li>
+    <li><b>1940년</b> <span class="tag">67살</span> 마지막 작품 <b>교향적 무곡</b>을 완성했어요. 💃</li>
+    <li><b>1943년</b> <span class="tag">69살</span> 3월 28일, 미국 베벌리힐스에서 세상을 떠났어요. 70번째 생일을 며칠 앞둔 때였어요. 🕯</li>
+  </ol>
+
+  <div class="fact"><b>알쏭달쏭 사실!</b> 라흐마니노프는 1943년 3월 28일에 세상을 떠났어요. 생일인 4월 1일보다 겨우 나흘 앞이었답니다.</div>
+
+  <div class="quiz" data-answer="b">
+    <p class="q">라흐마니노프가 슬픔을 이기고 크게 성공한 곡은 무엇일까요?</p>
+    <button data-choice="a">교향곡 1번</button>
+    <button data-choice="b">피아노 협주곡 2번</button>
+    <button data-choice="c">교향적 무곡</button>
+    <p class="explain">정답은 피아노 협주곡 2번! 1901년, 달 박사님의 도움으로 다시 힘을 내어 만든 곡이에요.</p>
+  </div>
+
+  <h3>미국에서의 생활 🇺🇸</h3>
+  <div class="grid">
+    <div class="card teal">
+      <span class="emoji-big">🎹</span>
+      <h3>바쁜 피아니스트</h3>
+      <p>러시아를 떠난 뒤 가족을 돌보려고 미국 곳곳을 다니며 피아노 연주회를 열었어요.</p>
+    </div>
+    <div class="card yellow">
+      <span class="emoji-big">✍</span>
+      <h3>그래도 작곡은 계속!</h3>
+      <p>바쁜 중에도 파가니니 광시곡과 교향적 무곡 같은 멋진 곡을 만들었어요.</p>
+    </div>
+    <div class="card purple">
+      <span class="emoji-big">🏠</span>
+      <h3>마음속 고향</h3>
+      <p>고향 러시아를 늘 그리워했어요. 그 그리운 마음이 음악 속에 담겨 있답니다.</p>
+    </div>
+  </div>
+</section>
+<section class="page" id="words" data-title="음악 낱말 사전" data-icon="📖">
+  <h2 class="ink-title">음악 낱말 사전</h2>
+<figure class="illus"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="음표가 가득한 펼친 책과 돋보기">
+<defs><radialGradient id="w-words"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".2"/><stop offset="1" stop-color="#1b1b1b" stop-opacity="0"/></radialGradient></defs>
+<circle cx="150" cy="110" r="105" fill="url(#w-words)"/>
+<ellipse cx="150" cy="200" rx="125" ry="12" fill="#1b1b1b" opacity=".18"/>
+<g stroke="#1b1b1b" stroke-width="3">
+ <path d="M30 70 Q90 50 150 76 V190 Q90 166 30 184Z" fill="#fffdf7"/>
+ <path d="M270 70 Q210 50 150 76 V190 Q210 166 270 184Z" fill="#ffe0ee"/>
+ <path d="M24 78 V192 Q90 172 150 198 Q210 172 276 192 V78" fill="none"/>
+ <path d="M50 96 Q90 84 130 100 M50 116 Q90 104 130 120 M50 136 Q90 124 130 140" fill="none" stroke-width="2.5" opacity=".5"/>
+</g>
+<g font-family="Jua" stroke="#1b1b1b" stroke-width="1.2">
+ <text x="182" y="122" font-size="34" fill="#8b5cf6">♪</text>
+ <text x="222" y="150" font-size="30" fill="#2ec4b6">♫</text>
+ <text x="60" y="170" font-size="22" fill="#1b1b1b" stroke="none">가나다</text>
+</g>
+<g stroke="#1b1b1b" stroke-width="3">
+ <path d="M258 98 L298 140" stroke-width="12" stroke-linecap="round"/>
+ <path d="M258 98 L298 140" stroke="#c8102e" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="236" cy="74" r="32" fill="#2ec4b6" fill-opacity=".45"/>
+</g>
+<circle cx="226" cy="72" r="3.5" fill="#1b1b1b"/><circle cx="246" cy="72" r="3.5" fill="#1b1b1b"/>
+<path d="M229 82 Q236 88 243 82" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<path d="M40 40 L60 8 L80 40Z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="3"/>
+<circle cx="120" cy="30" r="10" fill="#ff5fa2" stroke="#1b1b1b" stroke-width="3"/>
+</svg></figure>
+  <p class="lead">라흐마니노프 이야기를 읽다 보면 어려운 음악 낱말이 나와요. 여기서 하나씩 쉽게 알아봐요! 📖</p>
+
+  <div class="bubble">모르는 낱말이 나오면 언제든 이 사전으로 돌아오세요. 선생님이 쉽게 풀어 줄게요! 😊</div>
+
+  <h3>🎼 음악을 하는 사람들</h3>
+  <dl class="glossary">
+    <dt>작곡가 ✏️</dt>
+    <dd>새로운 음악을 만들어서 악보(음악을 적은 종이)에 적는 사람이에요. 라흐마니노프는 멋진 작곡가였답니다.</dd>
+    <dt>피아니스트 🎹</dt>
+    <dd>피아노를 아주 잘 치는 연주자예요. 라흐마니노프는 세계에서 손꼽히는 피아니스트였어요.</dd>
+    <dt>지휘자 🙌</dt>
+    <dd>오케스트라 앞에 서서 손이나 지휘봉(작은 막대)으로 "빠르게!", "작게!" 하고 알려 주는 사람이에요. 라흐마니노프는 지휘도 했답니다.</dd>
+    <dt>오케스트라 🎻</dt>
+    <dd>바이올린, 플루트, 트럼펫, 북 같은 여러 악기 연주자들이 함께 모여 연주하는 큰 악단이에요. 관현악단이라고도 해요.</dd>
+  </dl>
+
+  <h3>🎵 음악의 종류</h3>
+  <dl class="glossary">
+    <dt>협주곡</dt>
+    <dd>피아노 같은 악기 하나가 주인공이 되고, 오케스트라가 함께 도와주며 연주하는 곡이에요. 주인공과 친구들이 함께 노래하는 것 같아요.</dd>
+    <dt>교향곡</dt>
+    <dd>오케스트라 전체가 연주하는 아주 크고 긴 곡이에요. 보통 여러 부분(악장)으로 나뉘어 있답니다.</dd>
+    <dt>전주곡</dt>
+    <dd>원래는 무언가를 시작하기 전에 연주하는 짧은 곡이에요. 지금은 피아노로 치는 짧은 곡을 부르기도 해요. 라흐마니노프는 전주곡 올림다단조로 유명해졌어요.</dd>
+    <dt>변주곡</dt>
+    <dd>하나의 멜로디(가락)를 빠르게, 느리게, 슬프게, 신나게 여러 모양으로 바꿔 가며 연주하는 곡이에요. 같은 친구가 옷을 갈아입는 것과 비슷해요. 👕</dd>
+    <dt>광시곡</dt>
+    <dd>정해진 모양에 묶이지 않고 자유롭게 흘러가는 곡이에요. "파가니니 주제에 의한 광시곡"이 유명하답니다.</dd>
+  </dl>
+
+  <h3>🔑 소리와 음악 공부</h3>
+  <dl class="glossary">
+    <dt>장조 ☀️</dt>
+    <dd>밝고 즐겁게 들리는 음악의 느낌이에요. 맑은 날 같은 소리랍니다.</dd>
+    <dt>단조 🌧</dt>
+    <dd>조금 슬프거나 진지하게 들리는 음악의 느낌이에요. 비 오는 날 같은 소리예요. 라흐마니노프는 단조 곡을 많이 썼어요.</dd>
+    <dt>옥타브</dt>
+    <dd>"도"에서 다음 높은 "도"까지의 거리예요. 피아노 흰 건반으로 8개랍니다. 라흐마니노프는 손이 커서 한 옥타브보다 훨씬 넓게 짚을 수 있었대요.</dd>
+    <dt>음악원 🏫</dt>
+    <dd>음악을 전문으로 배우는 학교예요. 라흐마니노프는 모스크바 음악원을 졸업했어요.</dd>
+    <dt>초연 🎉</dt>
+    <dd>새로 만든 곡을 사람들 앞에서 처음으로 연주하는 것이에요. 맨 처음 공개하는 날이랍니다.</dd>
+    <dt>악장</dt>
+    <dd>긴 곡을 이루는 작은 부분 하나하나예요. 책의 "장"처럼 나뉘어 있어요.</dd>
+  </dl>
+
+  <div class="fact"><b>알쏭달쏭 사실!</b> "보칼리즈"는 가사 없이 "아~" 하고 목소리로만 부르는 노래예요. 라흐마니노프가 쓴 보칼리즈는 지금도 많은 사람이 사랑한답니다. 🎤</div>
+
+  <div class="quiz" data-answer="a">
+    <p class="q">피아노가 주인공이 되고 오케스트라가 함께 연주하는 곡은 무엇일까요?</p>
+    <button data-choice="a">협주곡</button>
+    <button data-choice="b">전주곡</button>
+    <button data-choice="c">변주곡</button>
+    <p class="explain">정답은 협주곡! 라흐마니노프의 피아노 협주곡 2번이 아주 유명해요.</p>
+  </div>
+
+  <div class="quiz" data-answer="c">
+    <p class="q">새로 만든 곡을 처음으로 연주하는 것을 뭐라고 할까요?</p>
+    <button data-choice="a">지휘</button>
+    <button data-choice="b">옥타브</button>
+    <button data-choice="c">초연</button>
+    <p class="explain">정답은 초연! 처음 공개하는 연주를 초연이라고 해요.</p>
+  </div>
+  <p><span class="tag">낱말 공부 끝!</span> <span class="seal">라흐</span></p>
+</section>
+<section class="page" id="quiz" data-title="도전! 라흐 퀴즈" data-icon="🏆">
+  <h2 class="ink-title">도전! 라흐 퀴즈</h2>
+<figure class="illus"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="물음표와 색종이 속에서 웃는 트로피">
+<defs><radialGradient id="w-quiz"><stop offset="0" stop-color="#1b1b1b" stop-opacity=".2"/><stop offset="1" stop-color="#1b1b1b" stop-opacity="0"/></radialGradient></defs>
+<circle cx="160" cy="105" r="100" fill="url(#w-quiz)"/>
+<ellipse cx="160" cy="204" rx="110" ry="12" fill="#1b1b1b" opacity=".18"/>
+<g stroke="#1b1b1b" stroke-width="3">
+ <path d="M112 54 Q82 54 86 82 Q90 106 120 108" fill="none" stroke-width="8"/>
+ <path d="M208 54 Q238 54 234 82 Q230 106 200 108" fill="none" stroke-width="8"/>
+ <path d="M110 40 H210 V80 Q210 130 160 136 Q110 130 110 80Z" fill="#ffd23f"/>
+ <rect x="148" y="134" width="24" height="28" fill="#ffd23f"/>
+ <rect x="118" y="160" width="84" height="20" rx="4" fill="#ff5fa2"/>
+ <rect x="104" y="180" width="112" height="20" rx="4" fill="#1b1b1b"/>
+ <path d="M160 52 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2Z" fill="#fffdf7" stroke-width="2.5"/>
+</g>
+<circle cx="146" cy="110" r="3" fill="#1b1b1b"/><circle cx="174" cy="110" r="3" fill="#1b1b1b"/>
+<path d="M152 118 Q160 125 168 118" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+<g font-family="Jua" stroke="#1b1b1b" stroke-width="1.5">
+ <text x="28" y="90" font-size="56" fill="#ff5fa2">?</text>
+ <text x="256" y="76" font-size="46" fill="#2ec4b6">?</text>
+ <text x="262" y="170" font-size="34" fill="#8b5cf6">!</text>
+</g>
+<path d="M60 150 l12 -6 l-2 14Z M250 30 l10 4 l-8 8Z M40 30 l8 10 l-12 2Z M280 120 l10 -8 l2 12Z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="2"/>
+<circle cx="90" cy="30" r="6" fill="#2ec4b6" stroke="#1b1b1b" stroke-width="2"/>
+<circle cx="236" cy="190" r="6" fill="#8b5cf6" stroke="#1b1b1b" stroke-width="2"/>
+</svg></figure>
+  <p class="lead">지금까지 라흐마니노프 이야기를 잘 들었나요? 🎹 이제 퀴즈 8문제에 도전해 봐요! 정답이라고 생각하는 보기를 눌러 보세요. <span class="seal">라흐</span></p>
+
+  <div class="quiz" data-answer="b">
+    <p class="q">1. 라흐마니노프는 몇 년에 태어났을까요? 🎂</p>
+    <button data-choice="a">1773년</button>
+    <button data-choice="b">1873년</button>
+    <button data-choice="c">1973년</button>
+    <p class="explain">정답은 1873년이에요! 4월 1일, 러시아 노브고로드 근처 시골에서 태어났답니다. 지금으로부터 150년도 더 된 옛날이에요.</p>
+  </div>
+
+  <div class="quiz" data-answer="c">
+    <p class="q">2. 어린 라흐마니노프가 할머니와 교회에 다니며 가장 좋아한 소리는 무엇일까요? 🔔</p>
+    <button data-choice="a">새 지저귀는 소리</button>
+    <button data-choice="b">기차 소리</button>
+    <button data-choice="c">교회 종소리</button>
+    <p class="explain">정답은 교회 종소리예요! 댕~ 댕~ 울리는 종소리를 무척 좋아했어요. 그래서 그의 음악에는 종소리처럼 울리는 부분이 많답니다.</p>
+  </div>
+
+  <div class="quiz" data-answer="a">
+    <p class="q">3. 라흐마니노프의 손은 어땠을까요? 🖐</p>
+    <button data-choice="a">아주 커서 건반 12~13개를 한 번에 짚었어요</button>
+    <button data-choice="b">아주 작아서 건반 3개만 짚었어요</button>
+    <button data-choice="c">손가락이 여섯 개였어요</button>
+    <p class="explain">정답은 "아주 커서 건반 12~13개를 한 번에 짚었어요"예요! 키가 2미터 가까이 되었고, 손도 무척 컸어요. 도에서 한 옥타브(도에서 다음 도까지)를 넘어 그 위 솔 근처까지 한 번에 짚었다고 전해져요.</p>
+  </div>
+
+  <div class="quiz" data-answer="b">
+    <p class="q">4. 교향곡 1번 첫 연주가 실패한 뒤, 슬픈 라흐마니노프를 도와준 사람은 누구일까요? 🩺</p>
+    <button data-choice="a">즈베레프 선생님</button>
+    <button data-choice="b">니콜라이 달 박사</button>
+    <button data-choice="c">파가니니</button>
+    <p class="explain">정답은 달 박사예요! 1897년 연주가 실패해서 몇 년 동안 곡을 쓰지 못했어요. 달 박사가 따뜻하게 용기를 주어서 다시 힘을 냈답니다.</p>
+  </div>
+
+  <div class="quiz" data-answer="c">
+    <p class="q">5. 다시 힘을 낸 라흐마니노프가 1901년에 크게 성공한 곡은 무엇일까요? 🎉</p>
+    <button data-choice="a">교향적 무곡</button>
+    <button data-choice="b">피아노 협주곡 3번</button>
+    <button data-choice="c">피아노 협주곡 2번</button>
+    <p class="explain">정답은 피아노 협주곡 2번이에요! 협주곡은 피아노와 오케스트라(여러 악기가 함께 하는 큰 악단)가 함께 연주하는 곡이에요. 이 곡은 고마운 달 박사에게 바쳤답니다.</p>
+  </div>
+
+  <div class="quiz" data-answer="a">
+    <p class="q">6. "보칼리즈"는 어떤 노래일까요? 🎤</p>
+    <button data-choice="a">가사 없이 "아~" 하고 부르는 노래</button>
+    <button data-choice="b">아주 빠른 랩 노래</button>
+    <button data-choice="c">동물 울음소리 노래</button>
+    <p class="explain">정답은 "가사 없이 '아~' 하고 부르는 노래"예요! 보칼리즈는 가사(노랫말)가 없는 노래예요. 목소리를 악기처럼 써서 멜로디만 부른답니다.</p>
+  </div>
+
+  <div class="quiz" data-answer="b">
+    <p class="q">7. 1917년 러시아 혁명 뒤 라흐마니노프는 어떻게 되었을까요? 🚢</p>
+    <button data-choice="a">러시아 왕이 되었어요</button>
+    <button data-choice="b">가족과 러시아를 떠나 다시 돌아가지 못했어요</button>
+    <button data-choice="c">음악을 완전히 그만두었어요</button>
+    <p class="explain">정답은 "가족과 러시아를 떠나 다시 돌아가지 못했어요"예요. 혁명(나라가 크게 뒤바뀌는 일) 뒤 고향을 떠났어요. 그 뒤 미국에서 멋진 피아니스트로 활동했답니다.</p>
+  </div>
+
+  <div class="quiz" data-answer="c">
+    <p class="q">8. 라흐마니노프가 한 일이 아닌 것은 무엇일까요? 🤔</p>
+    <button data-choice="a">피아노 치기 (피아니스트)</button>
+    <button data-choice="b">곡 만들기 (작곡가)</button>
+    <button data-choice="c">축구 선수</button>
+    <p class="explain">정답은 축구 선수! 라흐마니노프는 피아니스트, 작곡가, 그리고 오케스트라를 이끄는 지휘자였어요. 한 사람이 세 가지나 해냈다니 대단하죠?</p>
+  </div>
+
+  <div class="bubble">🏆 끝까지 도전한 여러분, 정말 훌륭해요! 틀린 문제가 있어도 괜찮아요. 라흐마니노프도 실패를 딛고 다시 일어났답니다. 오늘 밤 피아노 협주곡 2번을 들으며 큰 손 라흐 아저씨를 떠올려 보아요! 🎹</div>
+</section>
+  <div class="pager"><button id="prev">◀ 앞 장</button><button id="next">다음 장 ▶</button></div>
+</main>
+<footer>🖌️ 먹물 붓과 🔺 알록달록 도형으로 꾸민 꼬마 음악 탐험대 백과사전 · 라흐마니노프 (1873–1943)</footer>
+
+<button id="bgm" class="bgm-btn" type="button" aria-pressed="false">
+  <span class="ico">🎵</span><span class="label">배경음악 켜기</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="tip">라흐마니노프의 「전주곡 올림다단조」 첫머리 '땡-땡-땡' 종소리를 떠올리며 컴퓨터가 직접 연주하는 소리예요. 🔔</span>
+</button>
+
+<script>
+/* 배경음악: 녹음 파일 없이 브라우저가 직접 피아노·종소리를 만들어 연주해요 */
+(function(){
+  const btn=document.getElementById('bgm'); if(!btn) return;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){btn.style.display='none';return;}
+  let ctx=null, master=null, timer=null, on=false;
+  const freq=m=>440*Math.pow(2,(m-69)/12);
+
+  // 악보 만들기: [시작 시간(초), 음높이(MIDI), 길이, 세기]
+  const score=[]; let t=0.2;
+  const motif=[[57,45],[56,44],[49,37]];          // 라 – 솔# – 도# (옥타브로 '땡-땡-땡')
+  motif.forEach(([a,b])=>{score.push([t,a,4,.42],[t,b,4.5,.5]);t+=1.35;});
+  t+=1.4;
+  const chords=[[49,56,61,64],[45,52,57,61],[42,49,54,57],[44,51,56,60]]; // 도#m – 라 – 파#m – 솔#
+  for(let r=0;r<2;r++){
+    chords.forEach(c=>{
+      score.push([t,c[0]-12,4,.24]);
+      c.forEach((n,i)=>score.push([t+i*.36,n,3.2,.17]));
+      score.push([t+1.5,c[3]+12,2.4,.09]);
+      t+=2.3;
+    });
+  }
+  motif.forEach(([a,b])=>{score.push([t,a,4,.2],[t,b,4.5,.24]);t+=1.6;});
+  const LOOP=t+2.5;
+
+  function tone(m,when,dur,vel){
+    const g=ctx.createGain(); g.connect(master);
+    g.gain.setValueAtTime(0.0001,when);
+    g.gain.exponentialRampToValueAtTime(vel,when+.012);
+    g.gain.exponentialRampToValueAtTime(.0004,when+dur);
+    [[1,'triangle',1],[2,'sine',.33],[3.01,'sine',.1],[4.2,'sine',.04]].forEach(([mul,type,amp])=>{
+      const o=ctx.createOscillator(), a=ctx.createGain();
+      o.type=type; o.frequency.value=freq(m)*mul; a.gain.value=amp;
+      o.connect(a).connect(g); o.start(when); o.stop(when+dur+.05);
+    });
+  }
+  function playLoop(){
+    if(!on) return;
+    const start=ctx.currentTime+.05;
+    score.forEach(([at,m,d,v])=>tone(m,start+at,d,v));
+    timer=setTimeout(playLoop,(LOOP-.3)*1000);
+  }
+  function start(){
+    ctx=ctx||new AC();
+    if(ctx.state==='suspended') ctx.resume();
+    master=ctx.createGain(); master.gain.value=0.0001;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2400;
+    const delay=ctx.createDelay(); delay.delayTime.value=.3;
+    const fb=ctx.createGain(); fb.gain.value=.28;
+    const wet=ctx.createGain(); wet.gain.value=.22;
+    master.connect(lp); lp.connect(ctx.destination);
+    lp.connect(delay); delay.connect(fb).connect(delay); delay.connect(wet).connect(ctx.destination);
+    master.gain.exponentialRampToValueAtTime(.55,ctx.currentTime+.6);
+    on=true; playLoop();
+  }
+  function stop(){
+    on=false; clearTimeout(timer);
+    if(master){const m=master; m.gain.cancelScheduledValues(ctx.currentTime);
+      m.gain.setValueAtTime(m.gain.value,ctx.currentTime);
+      m.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.5);
+      setTimeout(()=>m.disconnect(),700);}
+  }
+  btn.addEventListener('click',()=>{
+    if(on){stop();}else{start();}
+    btn.setAttribute('aria-pressed',on);
+    btn.querySelector('.ico').textContent=on?'⏸':'🎵';
+    btn.querySelector('.label').textContent=on?'배경음악 끄기':'배경음악 켜기';
+  });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden&&on) btn.click(); });
+})();
+</script>
+
+<script>
+(function(){
+  const pages=[...document.querySelectorAll('section.page')];
+  const menu=document.getElementById('menu');
+  let cur=0;
+  pages.forEach((p,i)=>{
+    const b=document.createElement('button');
+    b.textContent=(p.dataset.icon||'')+' '+(p.dataset.title||p.id);
+    b.onclick=()=>go(i,true);
+    menu.appendChild(b);
+  });
+  function go(i,scroll){
+    cur=Math.max(0,Math.min(pages.length-1,i));
+    pages.forEach((p,j)=>p.classList.toggle('show',j===cur));
+    [...menu.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
+    document.getElementById('prev').disabled=cur===0;
+    document.getElementById('next').disabled=cur===pages.length-1;
+    history.replaceState(null,'','#'+pages[cur].id);
+    if(scroll) document.querySelector('nav.menu').scrollIntoView({behavior:'smooth'});
+  }
+  document.getElementById('prev').onclick=()=>go(cur-1,true);
+  document.getElementById('next').onclick=()=>go(cur+1,true);
+  const start=pages.findIndex(p=>'#'+p.id===location.hash);
+  go(start<0?0:start,false);
+
+  // 퀴즈
+  pages.forEach(sec=>{
+  const quizzes=[...sec.querySelectorAll('.quiz')];
+  if(quizzes.length){
+    let score=0,answered=0;
+    const board=document.createElement('div');board.className='scoreboard';
+    const upd=()=>board.textContent='⭐ 맞힌 문제: '+score+' / '+quizzes.length+(answered===quizzes.length?(score===quizzes.length?'  🎉 만점! 라흐 박사님!':'  👏 잘했어요!'):'');
+    upd();
+    const host=quizzes[quizzes.length-1].closest('section');host&&host.appendChild(board);
+    quizzes.forEach(q=>{
+      const btns=[...q.querySelectorAll('button[data-choice]')];
+      btns.forEach(b=>b.addEventListener('click',()=>{
+        if(q.classList.contains('done'))return;
+        q.classList.add('done');answered++;
+        const ok=b.dataset.choice===q.dataset.answer;
+        if(ok)score++;
+        btns.forEach(x=>{x.disabled=true;if(x.dataset.choice===q.dataset.answer)x.classList.add('right');});
+        if(!ok)b.classList.add('wrong');
+        upd();
+      }));
+    });
+  }
+  });
+})();
+</script>
+</body>
+</html>
